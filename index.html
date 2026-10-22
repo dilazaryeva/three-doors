@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&text=%E5%9C%B0%E9%8C%A2%E5%A1%94%E8%98%9A%E6%B3%A5%E7%82%AD%E8%97%8D%E6%9B%AC%E7%9F%BD%E8%97%BB&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -18,6 +19,7 @@
       --accent-light: #e4ead3;
       --chartreuse: #b9c94b;
       --coral: #d9786a;
+      --blue: #1f4e79;
       --border: #cdc8bc;
       --max-w: 720px;
       --serif: 'Cormorant Garamond', 'Garamond', serif;
@@ -110,6 +112,24 @@
       position: relative;
     }
 
+    /* ruler ticks down the right side of the frame: minor every 8px, major every 40px */
+    .sheet::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        repeating-linear-gradient(to bottom, var(--blue) 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(to bottom, var(--blue) 0 1px, transparent 1px 8px);
+      background-size: 10px 100%, 5px 100%;
+      background-repeat: no-repeat;
+      right: -11px;
+      background-position: left top, left top;
+    }
+
     /* ── HERO ── */
     .hero {
       padding: 5rem 2rem 4rem;
@@ -122,7 +142,7 @@
       position: absolute;
       z-index: 0;
       right: 0;
-      top: 80px;
+      top: 70px;
       width: 260px;
       height: 260px;
       opacity: 0.2;
@@ -145,13 +165,13 @@
       .hero > .hero-plant { display: none; }
     }
 
-    .hero .meta { margin-bottom: 1.5rem; }
+    .hero .meta { margin-bottom: 1.5rem; color: var(--blue); }
 
     .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-size: clamp(1.9rem, 7.2vw, 3.9rem);
       font-weight: 500;
-      line-height: 1.02;
+      line-height: 1.05;
       letter-spacing: -0.02em;
       margin-bottom: 1.75rem;
     }
@@ -178,7 +198,7 @@
       margin-bottom: 1.5rem;
     }
 
-    .section-head .meta { color: var(--accent); }
+    .section-head .meta { color: var(--blue); }
 
     h2 {
       font-family: var(--serif);
@@ -236,7 +256,24 @@
     /* ── SUMMIT PHOTO ── */
     .summit-photo {
       margin-top: 2.5rem;
+      position: relative;
     }
+
+    /* registration crosshairs off the photo's top corners */
+    .summit-photo::before, .summit-photo::after {
+      content: '';
+      position: absolute;
+      top: -18px;
+      width: 21px;
+      height: 21px;
+      background:
+        linear-gradient(var(--blue), var(--blue)) center / 1px 100% no-repeat,
+        linear-gradient(var(--blue), var(--blue)) center / 100% 1px no-repeat,
+        radial-gradient(circle, transparent 4px, var(--blue) 4.5px, var(--blue) 5.5px, transparent 6px);
+      opacity: 0.7;
+    }
+    .summit-photo::before { left: -18px; }
+    .summit-photo::after { right: -18px; }
 
     .summit-photo img {
       width: 100%;
@@ -263,6 +300,7 @@
     /* ── CAREER PRISM PROMO ── */
     .festival-banner {
       padding: 0 2rem 3.5rem;
+      position: relative;
     }
 
     .festival-banner-inner {
@@ -332,25 +370,53 @@
 
     .specimen img { display: block; margin: 0 auto 0.6rem; }
 
-    /* leader rule runs from the page frame out to the label */
+    /* leader rule runs from the page frame out under the plant */
     .specimen figcaption {
       border-top: 1px solid var(--ink-muted);
-      padding-top: 0.4rem;
+      padding-top: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
 
-    .specimen figcaption em {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-weight: 500;
+    .specimen figcaption > span:first-child { color: var(--blue); }
+
+    /* scale bar: a bracketed rule with the scale beside it */
+    .specimen .scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--blue);
+      font-size: 0.6rem;
+    }
+    .specimen .scale::before {
+      content: '';
+      width: 22px;
+      height: 4px;
+      border: 1px solid currentColor;
+      border-top: none;
+    }
+
+    .specimen.at-bottom { top: auto; bottom: 3.5rem; }
+    .specimen.at-top { top: 0; }
+
+    .specimen .print {
+      border: 1px solid var(--ink);
+      padding: 4px;
+      background: #faf8f2;
+    }
+
+    .specimen figcaption .cjk {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.15em;
       color: var(--ink);
-      line-height: 1.2;
     }
 
     .specimen.right { left: 100%; padding-left: 1.75rem; }
     .specimen.right figcaption { margin-left: -1.75rem; padding-left: 1.75rem; }
-    .specimen.left { right: 100%; padding-right: 1.75rem; text-align: right; }
-    .specimen.left figcaption { margin-right: -1.75rem; padding-right: 1.75rem; }
+    .specimen.left { right: 100%; padding-right: 1.75rem; }
+    .specimen.left figcaption { margin-right: -1.75rem; padding-right: 1.75rem; flex-direction: row-reverse; }
 
     @media (min-width: 1250px) {
       .specimen { display: block; }
@@ -433,7 +499,9 @@
       }
 
       .sheet { border-left: none; border-right: none; }
+      .sheet::after { display: none; }
       .section-head { flex-direction: column; gap: 0.25rem; }
+      .hero > .hero-bg-logo { width: 220px; height: 220px; }
     }
   </style>
 </head>
@@ -441,7 +509,7 @@
 
 <nav>
   <a class="nav-logo" href="#">
-    <img src="images/logo-ink.svg" alt="integral altruism logo" />
+    <img src="images/logo-small-ink.svg" alt="integral altruism logo" />
     integral altruism
   </a>
   <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false'); document.getElementById('nav-menu').classList.toggle('open')">
@@ -460,17 +528,17 @@
 
 
   <div class="hero">
-    <img class="hero-bg-logo" src="images/logo-moss.svg" alt="" aria-hidden="true" />
+    <img class="hero-bg-logo" src="images/logo-terracotta.svg" alt="" aria-hidden="true" />
     <img class="hero-plant" src="images/hero-fern.webp" alt="" aria-hidden="true" />
-    <div class="meta">integral altruism<br>london · berlin · paris</div>
-    <h1>doing good with<br>wisdom and rationality</h1>
+    <div class="meta">integral altruism</div>
+    <h1>Doing good with<br>reason, evidence and wisdom</h1>
     <p class="tagline">integral altruism integrates effective altruism with other changemaking traditions, like wisdom, systems thinking, metarationality, metamodernism.</p>
   </div>
 
   <section id="theory">
     <figure class="specimen right" aria-hidden="true">
       <img src="images/specimen-marchantia.webp" alt="" width="150" loading="lazy" />
-      <figcaption class="meta"><em>Marchantia polymorpha</em>Hoffmann-Dennert, Taf. 9</figcaption>
+      <figcaption class="meta"><span>01</span><span class="scale">2 cm</span><span class="cjk">地錢</span></figcaption>
     </figure>
     <div class="section-head"><span class="meta">01</span><h2>in theory</h2></div>
     <p>Integral altruism (int/a) aims to integrate effective altruism (EA) with <a href="https://secondrenaissance.net/map" target="_blank">other changemaking memeplexes</a>. We're interested in frames and tools that counterbalance the blindspots of EA, like <a href="https://igorgrossmann.com/projects/wisdom/" target="_blank">wisdom</a>, <a href="https://medium.com/@opuhasanopu/summary-of-thinking-in-systems-by-donella-meadows-b54aec0f40f8" target="_blank">systems thinking</a>, <a href="https://metarationality.com/introduction" target="_blank">metarationality</a>, and <a href="https://thewiderangle.substack.com/p/what-is-metamodernism" target="_blank">metamodernism</a>.</p>
@@ -482,7 +550,7 @@
   <section id="practice">
     <figure class="specimen left" aria-hidden="true">
       <img src="images/specimen-hylocomium.webp" alt="" width="140" loading="lazy" />
-      <figcaption class="meta"><em>Hylocomium triquetrum</em>Hoffmann-Dennert, Taf. 9</figcaption>
+      <figcaption class="meta"><span>02</span><span class="scale">1 cm</span><span class="cjk">塔蘚</span></figcaption>
     </figure>
     <div class="section-head"><span class="meta">02</span><h2>in practice</h2></div>
     <p>We're running a number of community-building experiments, including residential retreats, an online speaker series, and regular in-person gatherings in London, Berlin, and Paris. We're also testing out ways to create space for new ideas to emerge like hackathons, conferences, and practice circles.</p>
@@ -495,9 +563,18 @@
       <img src="inta_retreat.png" alt="int/a summit #1, July 2025, Kent, UK" />
       <figcaption class="meta">Fig. 1 — int/a summit #1, July '25, Kent, UK</figcaption>
     </figure>
+
+    <figure class="specimen right at-bottom" aria-hidden="true">
+      <img class="print" src="images/cyanotype-ferns.webp" alt="" width="150" loading="lazy" />
+      <figcaption class="meta"><span>03</span><span class="scale">1:1</span><span class="cjk">藍曬</span></figcaption>
+    </figure>
   </section>
 
   <div class="festival-banner">
+    <figure class="specimen left at-top" aria-hidden="true">
+      <img src="images/specimen-diatom.webp" alt="" width="120" loading="lazy" />
+      <figcaption class="meta"><span>04</span><span class="scale">50 µm</span><span class="cjk">矽藻</span></figcaption>
+    </figure>
     <div class="festival-banner-inner">
       <div class="festival-banner-text">
         <div class="festival-banner-label">A simple career tool</div>
@@ -511,7 +588,7 @@
   <section id="reading">
     <figure class="specimen right" aria-hidden="true">
       <img src="images/specimen-sphagnum.webp" alt="" width="95" loading="lazy" />
-      <figcaption class="meta"><em>Sphagnum cymbifolium</em>Hoffmann-Dennert, Taf. 9</figcaption>
+      <figcaption class="meta"><span>05</span><span class="scale">1 cm</span><span class="cjk">泥炭蘚</span></figcaption>
     </figure>
     <div class="section-head"><span class="meta">03</span><h2>some int/a flavoured reading</h2></div>
     <div class="reading-grid">

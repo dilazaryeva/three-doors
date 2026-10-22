@@ -20,9 +20,9 @@ Deploy by pushing to `main`; GitHub Pages publishes automatically.
 ## Structure
 
 - `index.html` — the entire site: inline CSS, content, and a small JS snippet for the mobile hamburger menu
-- `inta.svg` — master logo artwork (has a solid white background, so it is not used on the page directly). The page uses derived transparent versions: `images/logo-ink.svg` (nav) and `images/logo-moss.svg` (faint watermark behind the hero title, `.hero-bg-logo`). These were generated from `inta.svg` by turning its paths into an SVG mask, with a slightly heavier stroke; if `inta.svg` changes, they must be regenerated.
+- `inta.svg` — master logo artwork (has a solid white background, so it is not used on the page directly). The page uses derived transparent versions: `images/logo-terracotta.svg` (faint watermark behind the hero title, `.hero-bg-logo`, tinted terracotta `#b5451b` — the warm 'heart' colour alongside moss green and blueprint blue) from `inta.svg`, and `images/logo-small-ink.svg` (nav) from `inta_small.svg`, a simplified mark drawn for small sizes (also has a white background). These were generated from `inta.svg` by turning its paths into an SVG mask, with a slightly heavier stroke; if `inta.svg` changes, they must be regenerated.
 - `inta_retreat.png` — retreat photo in the "in practice" section
-- `images/` — public-domain botanical plates (source JPGs) and the processed cut-outs used on the page (`.webp` with transparency). `images/SOURCES.md` records where each came from. `hero-fern.webp` is the fern growing up the left edge of the hero (hidden below 1250px); `specimen-*.webp` are the labelled moss specimens in the page margins beside each section (`<figure class="specimen left|right">`, shown only at ≥1250px); `undergrowth.webp` is the strip above the footer. Source `.jpg` plates are gitignored.
+- `images/` — public-domain botanical plates (source JPGs) and the processed cut-outs used on the page (`.webp` with transparency). `images/SOURCES.md` records where each came from. `hero-fern.webp` is the fern growing up the left edge of the hero (hidden below 1250px); `specimen-*.webp` are the moss specimens in the page margins beside each section (`<figure class="specimen left|right">`, shown only at ≥1250px); `undergrowth.webp` is the strip above the footer. `cyanotype-ferns.webp` (Anna Atkins cyanotype, beside the photo) and `specimen-diatom.webp` (Haeckel diatom in blueprint blue, beside Career Prism) are the 'reason/technology' counterparts to the plants. Specimen captions are: number, scale bar, Chinese name (glyphs loaded via a Noto Serif TC `text=` subset — add new characters to that font URL). Source `.jpg` plates are gitignored.
 - `career_prism/` — web app live at `integralaltruism.com/career_prism`. Files:
   - `index.html` — frontend UI only; no LLM logic. Password gate on load (skipped when running locally). Enter submits, Shift+Enter adds newline. Uses `marked.js` (CDN) to render markdown responses. `BACKEND_URL` auto-switches between `localhost:5000` (local) and the Railway URL (production) based on `window.location`.
   - `server.py` — Flask backend. Exposes two endpoints:
@@ -63,6 +63,7 @@ python career_prism/server.py
 | `--accent-light` | `#e4ead3` | callout background |
 | `--chartreuse` | `#b9c94b` | decorative highlight |
 | `--coral` | `#d9786a` | small decorative accent |
+| `--blue` | `#1f4e79` | blueprint accent for the "reason/technology" layer: ruler ticks down the right of the frame, photo crosshairs, section and specimen numbers, scale bars |
 | `--border` | `#cdc8bc` | hairline section dividers, page frame |
 | `--max-w` | `720px` | content column width |
 
