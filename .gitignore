@@ -4,3 +4,9 @@ career_prism/venv/
 
 # source plates for images/ (only the processed .webp cut-outs are deployed; see images/SOURCES.md)
 images/*.jpg
+
+# macOS folder metadata
+.DS_Store
+
+# design reference images (not for publishing)
+inspiration/
