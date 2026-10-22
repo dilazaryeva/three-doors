@@ -20,8 +20,9 @@ Deploy by pushing to `main`; GitHub Pages publishes automatically.
 ## Structure
 
 - `index.html` — the entire site: inline CSS, content, and a small JS snippet for the mobile hamburger menu
-- `inta.svg` — logo used in the nav and as a faint hero background watermark
+- `inta.svg` — master logo artwork (has a solid white background, so it is not used on the page directly). The page uses derived transparent versions: `images/logo-ink.svg` (nav) and `images/logo-moss.svg` (faint watermark behind the hero title, `.hero-bg-logo`). These were generated from `inta.svg` by turning its paths into an SVG mask, with a slightly heavier stroke; if `inta.svg` changes, they must be regenerated.
 - `inta_retreat.png` — retreat photo in the "in practice" section
+- `images/` — public-domain botanical plates (source JPGs) and the processed cut-outs used on the page (`.webp` with transparency). `images/SOURCES.md` records where each came from. `hero-fern.webp` is the fern growing up the left edge of the hero (hidden below 1250px); `specimen-*.webp` are the labelled moss specimens in the page margins beside each section (`<figure class="specimen left|right">`, shown only at ≥1250px); `undergrowth.webp` is the strip above the footer. Source `.jpg` plates are gitignored.
 - `career_prism/` — web app live at `integralaltruism.com/career_prism`. Files:
   - `index.html` — frontend UI only; no LLM logic. Password gate on load (skipped when running locally). Enter submits, Shift+Enter adds newline. Uses `marked.js` (CDN) to render markdown responses. `BACKEND_URL` auto-switches between `localhost:5000` (local) and the Railway URL (production) based on `window.location`.
   - `server.py` — Flask backend. Exposes two endpoints:
@@ -54,15 +55,20 @@ python career_prism/server.py
 
 | Variable | Value | Use |
 |---|---|---|
-| `--bg` | `#f5f2ed` | page background |
-| `--ink` | `#1a1a18` | body text |
-| `--ink-muted` | `#5a5750` | secondary text, labels |
-| `--accent` | `#b5451b` | links, borders, CTA buttons |
-| `--accent-light` | `#f5e0d8` | callout background, hover |
-| `--border` | `#ddd9d2` | section dividers |
+| `--bg` | `#f3f0e8` | page background (paper) |
+| `--ink` | `#1b1f1a` | body text, strong rules |
+| `--ink-muted` | `#5d6157` | secondary text, labels |
+| `--accent` | `#2f5d3a` | moss green: links, CTA buttons, section numbers |
+| `--accent-deep` | `#1f3f28` | button hover |
+| `--accent-light` | `#e4ead3` | callout background |
+| `--chartreuse` | `#b9c94b` | decorative highlight |
+| `--coral` | `#d9786a` | small decorative accent |
+| `--border` | `#cdc8bc` | hairline section dividers, page frame |
 | `--max-w` | `720px` | content column width |
 
-Fonts are loaded from Google Fonts: **Lora** (headings, logo, italic accents) and **DM Sans** (body).
+Fonts are loaded from Google Fonts: **Cormorant Garamond** (`--serif`: headings, logo, reading titles), **IBM Plex Mono** (`--mono`: nav, small `.meta` labels, captions) and **DM Sans** (body).
+
+The aesthetic is modelled on the posters/prints in `inspiration/` (botanical, editorial, hairline-ruled). Content sits in a `.sheet` frame with hairline side borders.
 
 ## Content sections
 

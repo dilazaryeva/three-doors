@@ -1,3 +1,6 @@
 career_prism/config.local.js
 career_prism/config_local.py
 career_prism/venv/
+
+# source plates for images/ (only the processed .webp cut-outs are deployed; see images/SOURCES.md)
+images/*.jpg
