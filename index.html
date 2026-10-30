@@ -145,7 +145,7 @@
       top: 70px;
       width: 260px;
       height: 260px;
-      opacity: 0.2;
+      opacity: 0.3;
       pointer-events: none;
       user-select: none;
     }
@@ -360,6 +360,45 @@
     .festival-banner-link::after { content: ' →'; }
     .festival-banner-link:hover { background: var(--accent-deep); color: var(--bg); }
 
+    /* ── LINK TILES (large buttons below the group photo) ── */
+    .link-tiles {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .link-tile {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 1rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .link-tile:nth-child(n+4) { grid-column: span 3; }
+    .link-tile:hover { background: var(--accent-light); border-color: var(--accent); }
+
+    .link-tile img {
+      height: 110px;
+      width: 100%;
+      object-fit: contain;
+      transition: transform 0.2s;
+    }
+    .link-tile:hover img { transform: translateY(-3px); }
+
+    .link-tile span {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .link-tile span::after { content: ' →'; color: var(--accent); }
+
     /* ── SPECIMENS (margin plants beside each section, wide screens only) ── */
     .specimen {
       position: absolute;
@@ -472,6 +511,10 @@
     @media (max-width: 600px) {
       .hamburger { display: flex; }
 
+      .link-tile, .link-tile:nth-child(n+4) { grid-column: span 3; }
+      .link-tile:last-child { grid-column: 1 / -1; }
+      .link-tile img { height: 90px; }
+
       .nav-links {
         display: none;
         position: absolute;
@@ -517,7 +560,7 @@
   </button>
   <ul class="nav-links" id="nav-menu">
     <li><a href="https://luma.com/integralaltruism" target="_blank">events</a></li>
-    <li><a href="https://integralaltruism.substack.com/" target="_blank">substack</a></li>
+    <li><a href="https://integralaltruism.substack.com/" target="_blank">blog</a></li>
     <li><a href="https://www.youtube.com/@IntegralAltruism" target="_blank">talks</a></li>
     <li><a href="https://ko-fi.com/integralaltruism" target="_blank">donate</a></li>
     <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfAbQM6FjKTZF-EwD4yA-Ulk_IgI8GhjKe_dnajqOdGX4KR3g/viewform" target="_blank" class="primary">get involved</a></li>
@@ -531,8 +574,8 @@
     <img class="hero-bg-logo" src="images/logo-terracotta.svg" alt="" aria-hidden="true" />
     <img class="hero-plant" src="images/hero-fern.webp" alt="" aria-hidden="true" />
     <div class="meta">integral altruism</div>
-    <h1>Doing good with<br>reason, evidence and wisdom</h1>
-    <p class="tagline">integral altruism integrates effective altruism with other changemaking traditions, like wisdom, systems thinking, metarationality, metamodernism.</p>
+    <h1>Doing good from<br>a place of wholeness</h1>
+    <p class="tagline">a community for navigating the complexity of altruism in the 21st century, drawing on effective altruism, systems thinking, and the metacrisis.</p>
   </div>
 
   <section id="theory">
@@ -541,10 +584,7 @@
       <figcaption class="meta"><span>01</span><span class="scale">2 cm</span><span class="cjk">地錢</span></figcaption>
     </figure>
     <div class="section-head"><span class="meta">01</span><h2>in theory</h2></div>
-    <p>Integral altruism (int/a) aims to integrate effective altruism (EA) with <a href="https://secondrenaissance.net/map" target="_blank">other changemaking memeplexes</a>. We're interested in frames and tools that counterbalance the blindspots of EA, like <a href="https://igorgrossmann.com/projects/wisdom/" target="_blank">wisdom</a>, <a href="https://medium.com/@opuhasanopu/summary-of-thinking-in-systems-by-donella-meadows-b54aec0f40f8" target="_blank">systems thinking</a>, <a href="https://metarationality.com/introduction" target="_blank">metarationality</a>, and <a href="https://thewiderangle.substack.com/p/what-is-metamodernism" target="_blank">metamodernism</a>.</p>
-    <p>Our goals are the same, to do the most good, but also to break free from the underlying <a href="https://jamesfodor.com/2019/06/28/effective-altruism-is-an-ideology-not-just-a-question/" target="_blank">implicit and explicit assumptions</a> of the current EA movement (like classical utilitarianism, naive rationalism and techno-solutionism).</p>
-    <p>We believe this integration is necessary to solve the world's most complex & pressing problems under <a href="https://thewiderangle.substack.com/p/wise-altruism-doing-good-under-radical" target="_blank">radical uncertainty</a>.</p>
-    <p>Check out our principles <a href="https://integralaltruism.substack.com/p/some-principles-for-integral-altruism" target="_blank">here</a>.</p>
+    <div data-md="content/theory.md"></div>
   </section>
 
   <section id="practice">
@@ -553,16 +593,20 @@
       <figcaption class="meta"><span>02</span><span class="scale">1 cm</span><span class="cjk">塔蘚</span></figcaption>
     </figure>
     <div class="section-head"><span class="meta">02</span><h2>in practice</h2></div>
-    <p>We're running a number of community-building experiments, including residential retreats, an online speaker series, and regular in-person gatherings in London, Berlin, and Paris. We're also testing out ways to create space for new ideas to emerge like hackathons, conferences, and practice circles.</p>
-
-    <p>To learn more, check out our <a href="https://integralaltruism.substack.com/" target="_blank">substack</a>. To get involved, express interest <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAbQM6FjKTZF-EwD4yA-Ulk_IgI8GhjKe_dnajqOdGX4KR3g/viewform" target="_blank">here</a>. Or you can <a href="https://ko-fi.com/integralaltruism" target="_blank">donate here</a> to help us grow!</p>
-
-    <p>We’re also currently looking for a grant to establish a sustainable funding source. If you'd like to support int/a to grow with a grant, or know someone who might, see our general funding call <a href="https://docs.google.com/document/d/1EIBOHIlUR8xlOF0D4iT7YfhY8rPXra2oG7Cz45qY_t0/edit?tab=t.0#heading=h.lxvpj15n5xww", target="_blank">here</a>.</p>
+    <div data-md="content/practice.md"></div>
 
     <figure class="summit-photo">
       <img src="inta_retreat.png" alt="int/a summit #1, July 2025, Kent, UK" />
       <figcaption class="meta">Fig. 1 — int/a summit #1, July '25, Kent, UK</figcaption>
     </figure>
+
+    <div class="link-tiles">
+      <a class="link-tile" href="https://luma.com/integralaltruism" target="_blank"><img src="images/specimen-sphagnum.webp" alt="" loading="lazy" /><span>events</span></a>
+      <a class="link-tile" href="https://integralaltruism.substack.com/" target="_blank"><img src="images/hero-fern.webp" alt="" loading="lazy" /><span>blog</span></a>
+      <a class="link-tile" href="https://www.youtube.com/@IntegralAltruism" target="_blank"><img src="images/specimen-diatom.webp" alt="" loading="lazy" /><span>talks</span></a>
+      <a class="link-tile" href="https://ko-fi.com/integralaltruism" target="_blank"><img src="images/specimen-marchantia.webp" alt="" loading="lazy" /><span>donate</span></a>
+      <a class="link-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSfAbQM6FjKTZF-EwD4yA-Ulk_IgI8GhjKe_dnajqOdGX4KR3g/viewform" target="_blank"><img src="images/specimen-hylocomium.webp" alt="" loading="lazy" /><span>get involved</span></a>
+    </div>
 
     <figure class="specimen right at-bottom" aria-hidden="true">
       <img class="print" src="images/cyanotype-ferns.webp" alt="" width="150" loading="lazy" />
@@ -597,7 +641,7 @@
         <h3>Rationality</h3>
         <ul>
           <li>
-            <a href="https://thewiderangle.substack.com/p/wise-altruism-doing-good-under-radical" target="_blank">Wise altruism: Doing Good under Radical Uncertainty</a>
+            <a href="https://thewiderangle.substack.com/p/wise-altruism-doing-good-under-radical" target="_blank">Wise altruism: Doing Good Under Radical Uncertainty</a>
             <span class="author">Jonah Wilberg</span>
           </li>
           <li>
@@ -682,5 +726,20 @@
 
 </div>
 
+<script src="vendor/marked.min.js"></script>
+<script>
+  // Fill each [data-md] element from its markdown file
+  const sections = [...document.querySelectorAll('[data-md]')].map(async el => {
+    const res = await fetch(el.dataset.md);
+    if (!res.ok) throw new Error(`${el.dataset.md}: ${res.status}`);
+    el.innerHTML = marked.parse(await res.text());
+    el.querySelectorAll('a').forEach(a => a.target = '_blank');
+  });
+
+  // The text pushes later sections down, so re-apply any #anchor once it's in
+  Promise.all(sections).finally(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  });
+</script>
 </body>
 </html>

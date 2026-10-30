@@ -1,0 +1,3 @@
+We're running many of community-building experiments, including residential retreats, festivals, residencies, connection calls, an online speaker series, and regular in-person gatherings. We're also testing out ways to create space for new ideas to emerge like hackathons, conferences, research salons and practice circles.
+
+To learn more, check out our [substack](https://integralaltruism.substack.com/). To get involved, express interest [here](https://docs.google.com/forms/d/e/1FAIpQLSfAbQM6FjKTZF-EwD4yA-Ulk_IgI8GhjKe_dnajqOdGX4KR3g/viewform). Or you can [donate here](https://ko-fi.com/integralaltruism) to help us grow!
