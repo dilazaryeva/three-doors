@@ -11,3 +11,6 @@ images/*.jpg
 
 # design reference images (not for publishing)
 inspiration/
+
+# Python bytecode
+__pycache__/
