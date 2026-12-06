@@ -367,17 +367,18 @@
     }
 
     .tool-tile {
-      display: block;
       padding: 1.4rem 1.75rem 1.5rem;
       border: 1px solid var(--border);
-      color: var(--ink);
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
     }
-    .tool-tile:hover { background: var(--accent-light); border-color: var(--accent); }
+
+    .tool-tile-text { flex: 1; min-width: 200px; }
 
     .tool-tile-label {
-      display: block;
       font-family: var(--mono);
       font-size: 0.68rem;
       letter-spacing: 0.06em;
@@ -387,21 +388,35 @@
     }
 
     .tool-tile-title {
-      display: block;
       font-family: var(--serif);
       font-size: 1.8rem;
       font-weight: 500;
       line-height: 1.15;
+      color: var(--ink);
       margin-bottom: 0.4rem;
     }
-    .tool-tile-title::after { content: ' →'; color: var(--accent); }
 
     .tool-tile-desc {
-      display: block;
       font-size: 0.9rem;
       color: var(--ink-muted);
-      max-width: 52ch;
+      margin: 0;
     }
+
+    /* outlined like the "get involved" button in the nav */
+    .tool-tile-link {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: none;
+      text-decoration: none;
+      padding: 0.6rem 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tool-tile-link::after { content: ' →'; }
+    .tool-tile-link:hover { background: var(--accent); color: var(--bg); }
 
     /* ── LINK TILES (large buttons below the group photo) ── */
     .link-tiles {
@@ -673,11 +688,14 @@
   </div>
 
   <div class="tool-tile-wrap">
-    <a class="tool-tile" href="/three_doors">
-      <span class="tool-tile-label">A short questionnaire</span>
-      <span class="tool-tile-title">Three Doors</span>
-      <span class="tool-tile-desc">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</span>
-    </a>
+    <div class="tool-tile">
+      <div class="tool-tile-text">
+        <div class="tool-tile-label">A short questionnaire</div>
+        <div class="tool-tile-title">Three Doors</div>
+        <p class="tool-tile-desc">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</p>
+      </div>
+      <a href="/three_doors" class="tool-tile-link">Try it out</a>
+    </div>
   </div>
 
   <section id="reading">

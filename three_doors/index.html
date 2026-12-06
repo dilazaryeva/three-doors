@@ -953,7 +953,7 @@ function render(scroll=true){
   mast.innerHTML=`<p class="kicker"><a href="/">Integral Altruism</a> &middot; a short questionnaire</p>
    <h1 class="display">Three Doors</h1>
    <p class="deck">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</p>`;
-  setBack("integralaltruism.com",()=>{location.href="/";});
+  setBack("Home",()=>{location.href="/";});
   stage.innerHTML=`<section class="start">
     <div class="startpic">${venn(null,true)}</div>
     <div>
@@ -978,7 +978,7 @@ function render(scroll=true){
    opts=SITUATIONS.map(x=>({t:x.t,v:x.id}));
    picked=sit&&sit.id;
    onPick=v=>{if(!sit||sit.id!==v){opt=null;choice=null;}sit=SITUATIONS.find(x=>x.id===v);step=1;render();};
-   setBack("integralaltruism.com",()=>{location.href="/";});
+   setBack("Home",()=>{location.href="/";});
   }else if(step===1){
    head=sit.ask;echo=`<p class="echo">${sit.t}</p>`;
    opts=sit.opts.map(o=>({t:o.t,v:String(sit.opts.indexOf(o))}));
@@ -993,7 +993,6 @@ function render(scroll=true){
    setBack("Previous question",()=>{step=1;render();});
   }
   stage.innerHTML=`<div class="quiz">
-    <p class="kicker"><a href="/">Integral Altruism</a> &middot; Three Doors</p>
     <div class="qstep">Question ${step+1} of 3</div>
     <div class="progress" aria-hidden="true"><span style="width:${(step/3)*100}%"></span></div>
     ${echo}
