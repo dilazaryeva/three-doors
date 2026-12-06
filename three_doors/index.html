@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Doors | Integral Altruism</title>
+<meta name="description" content="Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* int/a design tokens (see the main site's index.html) */
+  --paper:#f3f0e8;--ink:#1b1f1a;--soft:#5d6157;--faint:#6a6e64;--rule:#cdc8bc;--rule-strong:#1b1f1a;--wash:#e4ead3;
+  --accent:#2f5d3a;--accent-deep:#1f3f28;--blue:#1f4e79;
+  --serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'DM Sans',system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:2.6rem 1.4rem 5rem}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.14}
+.display{font-family:var(--serif);font-weight:500}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px;text-decoration-color:var(--accent)}
+a:hover{color:var(--accent-deep);text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;font-family:inherit}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+.masthead{padding:.4rem 0 1.5rem;border-bottom:1px solid var(--rule-strong);text-align:center}
+.masthead.contextual{text-align:left;padding:0 0 .4rem;border-bottom:none}
+.masthead.contextual h1{margin-bottom:1.1rem}
+.masthead.contextual h1:only-child{margin-bottom:.2rem}
+.masthead.contextual h1{font-size:2.6rem;letter-spacing:-.01em}
+.masthead.contextual .deck{margin:.6rem 0 0;max-width:52ch;font-size:1.06rem}
+.masthead h1{font-size:3.2rem;letter-spacing:-.01em}
+.masthead .deck{color:var(--soft);margin:.8rem auto 0;max-width:50ch;font-size:1.1rem;line-height:1.5}
+
+
+.angles{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:2.2rem;margin:2.4rem 0 0}
+.angle{padding:0 0 1.4rem;text-align:left;display:block;width:100%}
+.angle:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.angle .num{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:.7rem}
+.angle h2{font-size:1.85rem;letter-spacing:-.01em}
+.angle .def{color:var(--soft);margin:.45rem 0 0;font-size:1rem;line-height:1.5}
+.angle .pic{display:block;width:100%;aspect-ratio:4/3;margin:0 0 1.1rem;overflow:hidden;background:var(--wash)}
+.angle .pic img{display:block;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.1) contrast(1.02);transition:filter .3s}
+.angle:hover .pic img{filter:none}
+
+.bar{display:flex;gap:1.1rem;align-items:baseline;flex-wrap:wrap;margin:1.5rem 0 .2rem}
+.dd{position:relative}
+.ddbtn{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--rule);border-radius:2px;
+  padding:.38rem .75rem;font-size:.95rem;color:var(--ink);background:var(--paper)}
+.ddbtn:hover{border-color:var(--ink)}
+.ddbtn .caret{font-size:.7rem;color:var(--faint)}
+.ddpanel{position:absolute;top:calc(100% + .45rem);left:0;z-index:30;min-width:240px;
+  background:var(--paper);border:1px solid var(--ink);padding:.85rem .95rem .8rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.ddhead{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:.55rem}
+.ddpanel label{display:flex;align-items:center;gap:.6rem;padding:.2rem 0;font-size:.97rem;cursor:pointer}
+.ddpanel input{accent-color:var(--ink);width:15px;height:15px;margin:0;cursor:pointer}
+.ddfoot{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  margin-top:.75rem;padding-top:.7rem;border-top:1px solid var(--rule)}
+.ddclear{font-size:.88rem;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.ddclear:hover{color:var(--ink)}
+.ddapply{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:.34rem 1.1rem;font-size:.9rem;border-radius:2px}
+.ddreset{font-size:.88rem;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.ddreset:hover{color:var(--ink)}
+
+.backfix{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 1.2rem);left:1.5rem;
+  display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.74rem;color:var(--soft);
+  background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:.4rem .8rem}
+.backfix[hidden]{display:none}
+.backfix:hover{color:var(--ink);border-color:var(--ink)}
+.backfix .arrow{font-size:1rem;line-height:1}
+.typehead{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+  margin:2.3rem 0 .6rem;font-weight:400}
+.typehead:first-child{margin-top:1.2rem}
+
+.banner{display:block;width:100%;aspect-ratio:21/6;overflow:hidden;margin:0 0 .6rem;background:var(--wash)}
+.banner img{display:block;width:100%;height:100%;object-fit:cover}
+.sect{font-size:2.1rem;letter-spacing:-.015em;margin-bottom:.35rem}
+.sectdef{color:var(--soft);max-width:48ch;margin:0 0 2rem;font-size:1.08rem;line-height:1.55}
+
+.clusters{column-count:2;column-gap:2.4rem}
+.cluster{break-inside:avoid;padding:0 0 1.3rem;margin-bottom:1.3rem;border-bottom:1px solid var(--rule);
+  display:block;width:100%;text-align:left}
+.cluster:hover h3{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}
+.cluster h3{font-size:1.28rem}
+.cluster .d{color:var(--soft);font-size:.99rem;margin-top:.3rem;line-height:1.5}
+.cluster .n{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:.5rem}
+
+.entry{padding:1rem 0;border-bottom:1px solid var(--rule);display:flex;gap:1rem;align-items:flex-start}
+.entry .body{flex:1;min-width:0}
+.vote{display:flex;flex-direction:column;align-items:center;min-width:2.2rem;padding-top:.1rem}
+.vote button{font-size:.8rem;line-height:1;color:var(--faint);padding:.25rem .45rem;border:1px solid transparent;border-radius:2px;background:none;cursor:pointer}
+.vote button:hover:not(:disabled){color:var(--ink);border-color:var(--rule)}
+.vote button.on{color:var(--paper);background:var(--accent)}
+.vote button:disabled{cursor:default;opacity:.45}
+.vote .sc{font-family:var(--mono);font-size:.82rem;margin:.15rem 0}
+.entry .meta{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:.4rem;display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.entry .rm{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.entry .rm.arm{color:var(--ink)}
+.add{border:1px solid var(--rule);padding:1rem 1.1rem;margin:0 0 1.6rem}
+.add summary{cursor:pointer;font-size:1rem}
+.add form{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin-top:1rem;max-width:40rem}
+.add label,.add .row>*{min-width:0}
+.add .row .mins{flex:1 1 14rem;white-space:normal}
+.add label{display:grid;gap:.3rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.add input,.add textarea,.add select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:.5rem .6rem;letter-spacing:normal;text-transform:none;width:100%;box-sizing:border-box}
+.add textarea{min-height:4.5rem;resize:vertical}
+.add input:focus,.add textarea:focus,.add select:focus{border-color:var(--ink);outline:none}
+.add .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.add .row label{flex:1 1 8rem}
+.add .err{color:var(--ink);font-size:.92rem}
+.note{color:var(--faint);font-size:.92rem;margin:0 0 1.4rem;max-width:60ch}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+
+.entry .t{font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1.25}
+.entry .b{color:var(--soft);margin-top:.3rem;font-size:.95rem;max-width:64ch;line-height:1.6}
+.entry .where{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:.35rem}
+.tk{color:var(--faint);font-size:.82rem;letter-spacing:.04em}
+.entry .care{font-size:.93rem;color:var(--soft);margin-top:.3rem;padding-left:.8rem;border-left:2px solid var(--rule)}
+.count{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:1rem}
+.empty{color:var(--faint);padding:2rem 0}
+footer{margin-top:3.4rem;padding-top:1.1rem;border-top:1px solid var(--rule-strong);font-size:.92rem;color:var(--faint);line-height:1.55}
+footer p{max-width:70ch;margin:0}
+@media (max-width:560px){
+  .backfix{top:calc(env(safe-area-inset-top,0px) + .7rem);left:.9rem;font-size:.8rem;padding:.3rem .6rem}
+}
+@media (max-width:760px){
+  .angles{grid-template-columns:1fr}
+  .clusters{column-count:1}
+  .masthead h1{font-size:1.9rem}
+  .sect{font-size:1.6rem}
+}
+
+/* ---- guided questions ---- */
+.masthead.contextual{padding-top:2.2rem}
+.start{display:grid;grid-template-columns:220px 1fr;gap:2.4rem;align-items:center;margin:2.4rem 0 0;padding:0 0 2.6rem;border-bottom:1px solid var(--rule)}
+.start h2{font-size:2.2rem;letter-spacing:-.01em;margin-bottom:.6rem}
+.start p{color:var(--soft);margin:.5rem 0 0;max-width:52ch}
+.venn{display:block;width:100%;height:auto;overflow:visible}
+.venn circle{fill:none;stroke:var(--ink);stroke-width:1}
+.venn circle.on{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:1.6}
+.venn text{font-family:var(--serif);font-size:17px;fill:var(--soft)}
+.venn text.on{fill:var(--accent);font-weight:600}
+.venn circle.half{fill:var(--ink);fill-opacity:.04;stroke-dasharray:3 3}
+.venn text.half{fill:var(--ink)}
+.lead-in{font-size:1.15rem;font-style:italic;margin:1.4rem 0 .4rem;color:var(--soft)}
+.stepq{font-size:1.2rem;font-style:italic;margin:.35rem 0 .2rem}
+.echo.ft{display:grid;grid-template-columns:4.6rem 1fr;gap:.2rem .6rem;margin-bottom:.9rem}
+.fromto{font-style:normal;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding-top:.25rem}
+.echo{color:var(--faint);font-style:italic;margin:0 0 .5rem;max-width:58ch;font-size:1rem}
+.alongside{border-top:1px solid var(--rule)}
+.alongside h2{font-size:1.45rem}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:var(--paper);padding:.6rem 1.3rem;font-family:var(--mono);font-size:.82rem;border-radius:0;margin-top:1.3rem;transition:background .15s}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--wash)}
+.mins{color:var(--faint);font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;margin-left:1rem;white-space:nowrap}
+.or{font-size:1.45rem;letter-spacing:-.01em;margin:2.6rem 0 0}
+.start + .or + .angles{margin-top:1.4rem}
+
+.quiz{max-width:640px;margin:1.6rem auto 0}
+.qstep{color:var(--accent);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.progress{height:2px;background:var(--rule);margin:.7rem 0 2.2rem}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+.qtext{font-size:2.1rem;letter-spacing:-.01em;line-height:1.22;margin:0 0 1.6rem}
+.opts{display:grid;gap:.7rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--rule);border-radius:0;padding:1rem 1.15rem;font-size:1.02rem;line-height:1.5;background:#faf8f3}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent);background:var(--wash)}
+.skip{margin-top:1.3rem;font-size:.92rem;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+.skip:hover{color:var(--ink)}
+
+.restop{display:grid;grid-template-columns:1fr 170px;gap:2.2rem;align-items:start}
+.restop .deck{margin-top:.8rem;max-width:58ch}
+.lean{max-width:420px;margin:1.6rem 0 0}
+.leanhead{color:var(--faint);font-size:.92rem;margin-bottom:.45rem}
+.lean .row{display:grid;grid-template-columns:3.6rem 1fr 1.2rem;gap:.8rem;align-items:center;font-size:.95rem;color:var(--soft);padding:.12rem 0}
+.lean .track{height:5px;background:var(--rule);display:block}
+.lean .track span{display:block;height:100%;background:var(--ink)}
+.lean .num{text-align:right;color:var(--faint)}
+.focus{margin:2.6rem 0 0;padding-top:1.6rem;border-top:1px solid var(--rule-strong)}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+.kicker a{color:inherit;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+.focus h2{font-size:2.1rem;letter-spacing:-.005em}
+.focus .fd{color:var(--soft);margin:.4rem 0 .6rem;max-width:60ch;font-size:1.06rem}
+.entry .role{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+.more{margin-top:1.2rem;font-size:1rem;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.more:hover{text-decoration-color:var(--ink)}
+.focus + .or + .clusters{margin-top:1.3rem}
+.again{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.4rem}
+.again .btn{margin-top:0}
+@media (prefers-reduced-motion:reduce){.progress span{transition:none}}
+@media (max-width:760px){
+  .start{grid-template-columns:1fr;gap:1.4rem}
+  .startpic{max-width:190px}
+  .restop{grid-template-columns:1fr;gap:1rem}
+  .respic{max-width:140px;order:-1}
+  .qtext{font-size:1.5rem}
+  .focus h2{font-size:1.55rem}
+}
+</style>
+</head>
+<body>
+<button class="backfix" id="back" hidden></button>
+<div class="wrap">
+
+<header class="masthead" id="mast"></header>
+
+<main id="stage"></main>
+
+</div>
+
+<script>
+const FALLBACK={
+"hand": {
+"title": "Hand",
+"def": "Gets things done. Agency, ambition, and letting good enough be enough.",
+"groups": [
+{
+"g": "Agency and ambition",
+"d": "Starting before you feel ready, aiming higher, and letting good enough be enough.",
+"items": [
+{
+"t": "How to be more agentic",
+"f": "article",
+"b": "A practical essay on taking initiative instead of waiting for permission or perfect conditions.",
+"u": "https://usefulfictions.substack.com/p/how-to-be-more-agentic"
+},
+{
+"t": "Be more ambitious",
+"f": "article",
+"b": "80,000 Hours on why aiming higher is often worth it, even when you are likely to fall short.",
+"u": "https://80000hours.org/articles/be-more-ambitious/"
+},
+{
+"t": "The 80/20 rule",
+"f": "article",
+"b": "Most of the value comes from a small share of the effort. A short read for anyone polishing the last 20 percent.",
+"u": "https://medium.com/illumination/the-80-20-rule-how-to-work-smarter-not-harder-e0bd37e5ab6a"
+},
+{
+"t": "Seven ways to overcome perfectionism",
+"f": "article",
+"b": "The British Psychological Society on loosening the standards that stop work from ever leaving your hands.",
+"u": "https://www.bps.org.uk/psychologist/7-ways-overcome-perfectionism"
+},
+{
+"t": "Compulsions, Traumas, Trolls and Entropy",
+"f": "article",
+"b": "What most often gets in the way of influencing the world, named one by one.",
+"u": "https://cognition.cafe/p/compulsions-traumas-trolls-and-entropy"
+},
+{
+"t": "You Can Just Do Things",
+"f": "book",
+"b": "The case for acting on your ideas rather than waiting to be qualified, chosen or certain."
+}
+]
+}
+]
+},
+"head": {
+"title": "Head",
+"def": "Maps the world. What's worth working on, how to reason under uncertainty, and how the crises connect.",
+"groups": [
+{
+"g": "What's worth working on",
+"d": "How the effectiveness tradition decides where to point, and the material for disagreeing with it.",
+"items": [
+{
+"t": "Scale, neglectedness, tractability",
+"u": "https://80000hours.org/articles/problem-framework/",
+"f": "article",
+"b": "The prioritisation framework on its own, separate from the conclusions anyone draws from it."
+},
+{
+"t": "Problem profiles",
+"u": "https://80000hours.org/problem-profiles/",
+"f": "guide",
+"b": "Nine ranked problems with a profile each. The FAQ, where they set out how the ranking could be wrong, is the better read."
+}
+]
+},
+{
+"g": "Reasoning under uncertainty",
+"d": "Thinking clearly, and acting well when the long-run effects of what you do can't be known.",
+"items": [
+{
+"t": "CFAR handbook",
+"f": "guide",
+"u": "https://www.rationality.org/resources/handbook",
+"b": "A workshop manual rather than a book of theory: practical units on noticing, deciding and acting, modular enough to take one at a time."
+},
+{
+"t": "Yudkowsky, What Do We Mean By \"Rationality\"?",
+"f": "article",
+"u": "https://www.lesswrong.com/s/5g5TkQTe9rmPS5vvM/p/RcZCwxFiZzE6X7nsv",
+"b": "A short starting point: rationality as believing what's true and reliably getting what you value, rather than a fixed set of rules."
+},
+{
+"t": "Summary of Cluelessness",
+"f": "article",
+"b": "Fifteen minutes, and the best first read of this whole section.",
+"u": "https://forum.effectivealtruism.org/posts/4w9YYXvmieeqFsxs8/summary-of-cluelessness-by-hilary-greaves"
+},
+{
+"t": "Greaves, Evidence, cluelessness and the long term",
+"f": "article",
+"b": "A talk transcript in which she says plainly that she cannot tell the sign of long-run effects.",
+"u": "https://forum.effectivealtruism.org/posts/LdZcit8zX89rofZf3/evidence-cluelessness-and-the-long-term-hilary-greaves"
+},
+{
+"t": "Greaves, Cluelessness",
+"f": "paper",
+"b": "The primary source. Simple against complex cluelessness, and why the complex kind will not go away.",
+"u": "https://users.ox.ac.uk/~mert2255/papers/cluelessness.pdf"
+},
+{
+"t": "Greaves on the 80,000 Hours podcast",
+"f": "podcast",
+"b": "The conversational version, if the paper is heavy going.",
+"u": "https://80000hours.org/podcast/episodes/hilary-greaves-global-priorities-institute/"
+}
+]
+},
+{
+"g": "The metacrisis",
+"d": "How the separate crises connect, and why systems produce outcomes nobody in them wanted.",
+"items": [
+{
+"t": "Intro to the Metacrisis",
+"f": "article",
+"b": "An independent deck that ends on what an individual can actually do, which is unusual here.",
+"u": "https://sites.google.com/view/intro-to-the-metacrisis"
+},
+{
+"t": "Why are we not talking more about the metacrisis?",
+"f": "article",
+"b": "An EA asking why their own community ignores this, with the replies. Evidence of the translation failure rather than a description of it.",
+"u": "https://forum.effectivealtruism.org/posts/iySW5sbw6nbwQMQKu/why-are-we-not-talking-more-about-the-metacrisis-perspective"
+},
+{
+"t": "Meditations on Moloch",
+"f": "article",
+"b": "The essay that gave this whole conversation its word for coordination traps. Long, strange, and the single most-cited piece of writing across both tribes: multipolar traps, races to the bottom, and why systems produce outcomes every participant would vote against.",
+"u": "https://slatestarcodex.com/2014/07/30/meditations-on-moloch/"
+},
+{
+"t": "Extreme power concentration",
+"f": "article",
+"b": "Currently near the top of their ranking, and underdiscussed elsewhere.",
+"u": "https://80000hours.org/problem-profiles/extreme-power-concentration/"
+}
+]
+},
+{
+"g": "Complexity",
+"d": "Why careful interventions in complex systems bounce off, and what to do instead.",
+"items": [
+{
+"t": "Introduction to Complexity",
+"f": "guide",
+"b": "The Santa Fe Institute's free course, always open, no prerequisites and no maths background needed. Ten units on dynamics, chaos, fractals, self-organisation, networks and scaling, taught in short videos by Melanie Mitchell.",
+"u": "https://www.complexityexplorer.org/courses/185-introduction-to-complexity"
+},
+{
+"t": "Introduction to Complexity, the video lectures",
+"f": "talk",
+"b": "The same lectures as a playlist, if you would rather watch than enrol.",
+"u": "https://www.youtube.com/playlist?list=PLF0b3ThojznRyDQlitfUTzXEXwLNNE-mI"
+},
+{
+"t": "Complexity Explorer",
+"f": "site",
+"b": "Santa Fe's wider teaching platform: courses on dynamical systems, fractals, agent-based modelling and origins of life, plus short self-paced tutorials. All free, and archived courses stay open.",
+"u": "https://complexityexplorer.org"
+}
+]
+}
+]
+},
+"heart": {
+"title": "Heart",
+"def": "Connects us to what matters. Steady attention, listening inward and honest relating.",
+"groups": [
+{
+"g": "Steadying attention",
+"d": "Training where your attention goes, so hard things can be held without being swept away.",
+"items": [
+{
+"t": "Dharma Seed",
+"f": "directory",
+"b": "A large free archive of recorded talks and guided sits from insight meditation teachers. The unglamorous alternative to a subscription app.",
+"u": "https://dharmaseed.org/"
+},
+{
+"t": "Waking Up",
+"f": "tool",
+"b": "Sam Harris's course and app: secular framing, a fifty-day introduction, then a daily sit. Worth knowing for this audience that they give free subscriptions to anyone who cannot afford one and give at least a tenth of profits to effective charities.",
+"u": "https://wakingup.com/"
+},
+{
+"t": "The Way",
+"f": "tool",
+"b": "Henry Shukman's guided meditation app, laid out as a step-by-step path.",
+"u": "https://www.thewayapp.com/"
+},
+{
+"t": "Attention Training Technique",
+"f": "practice",
+"b": "A short daily exercise from metacognitive therapy that trains you to move your attention at will, away from worry and rumination.",
+"u": "https://metacognitivetherapycentral.com/attention-training-technique-what-is-it-and-how-to-do-it-right/"
+},
+{
+"t": "Orienting",
+"f": "practice",
+"b": "Letting your eyes slowly take in the space around you. A minute of it can settle the nervous system.",
+"u": "https://insighttimer.com/techniques/somatics/orienting-practice"
+}
+]
+},
+{
+"g": "Listening inward",
+"d": "Finding out what you actually feel and want, when thinking about it has stopped working.",
+"items": [
+{
+"t": "The International Focusing Institute",
+"f": "practice",
+"b": "Gendlin's felt sense: the bodily sense of a situation that arrives before the words. It has a procedure and a research lineage, which is why it travels to sceptics.",
+"u": "https://focusing.org/"
+},
+{
+"t": "Focusing events and trainers",
+"f": "community",
+"b": "Including partnerships, where two people take turns. Cheap and durable.",
+"u": "https://focusing.org/events"
+},
+{
+"t": "Gendlin, Focusing",
+"f": "book",
+"b": "The original, short.",
+"u": "https://www.amazon.com/dp/0553145266"
+},
+{
+"t": "Internal double crux",
+"f": "practice",
+"b": "The same procedure applied to two parts of yourself. Parts work reached from epistemics rather than from therapy.",
+"u": "https://www.rationality.org/resources/handbook"
+},
+{
+"t": "IFS Institute",
+"f": "community",
+"b": "Treating inner conflict as parts with their own intentions rather than as confusion. Named in this project's first principle.",
+"u": "https://ifs-institute.com/",
+"care": "Assumes facilitation, particularly where there is difficult history."
+},
+{
+"t": "Schwartz, No Bad Parts",
+"f": "book",
+"b": "The accessible introduction to parts work."
+},
+{
+"t": "Replacing Guilt",
+"f": "guide",
+"b": "Nate Soares on removing guilt-based motivation and replacing it with something that does not require falling apart. Written for people building toward something large, and unusually direct about obligation, exhaustion and what you are actually fighting for.",
+"u": "https://www.lesswrong.com/s/pFatcKW3JJhTSxqAF"
+},
+{
+"t": "Distilling Replacing Guilt",
+"f": "article",
+"b": "A summary of the whole sequence in one post, if forty instalments is too many. Also a good answer to anyone who thinks this tradition has no interest in feelings.",
+"u": "https://www.lesswrong.com/posts/5MNS7YmdMmxfCJHXD/distilling-replacing-guilt"
+}
+]
+},
+{
+"g": "Relating honestly",
+"d": "Practices done with other people, where what is actually going on gets said.",
+"items": [
+{
+"t": "Transformational Connection",
+"f": "community",
+"b": "Formerly Circling Europe. The European lineage, and the one to look at for anything in London.",
+"u": "https://www.transformationalconnection.com/"
+},
+{
+"t": "Authentic relating",
+"f": "article",
+"b": "A plain introduction to authentic relating: games and exercises for saying what is true in the moment, framed as play rather than therapy.",
+"u": "https://authenticrelating.co/what-is-ar/"
+},
+{
+"t": "Radical Honesty Institute",
+"f": "community",
+"b": "Workshops in saying the thing plainly and staying for what follows, run by certified trainers.",
+"u": "https://www.radicalhonesty.com/",
+"care": "Confrontational by design, and not a first door if trust in the room is already thin."
+},
+{
+"t": "Blanton, Radical Honesty",
+"f": "book",
+"b": "The opposite approach to nonviolent communication: say the thing, plainly, and stay for what follows.",
+"u": "https://www.amazon.co.uk/Radical-Honesty-New-Revised-Transform/dp/0970693842"
+}
+]
+}
+]
+}
+};
+const IMG={};
+
+const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vStQg4xmZrqRvyV7BnuX-Egyo2PFshbm7BpcxafNuXK_mG9sfRJvVNOEzlOZdhMXuDjERZfR3OYuzNA/pub?output=csv";
+
+const COLS=["hand","head","heart"];
+let DATA=FALLBACK, ALL=[], FORMATS=[];
+function derive(){
+ ALL=[];
+ COLS.forEach(c=>DATA[c].groups.forEach(g=>g.items.forEach(it=>ALL.push({...it,col:c,grp:g.g}))));
+ FORMATS=[...new Set(ALL.map(i=>i.f))].sort();
+ if(window.LINKS_READY)rebuildLinks();
+}
+derive();
+
+/* ================= the guided questions =================
+   Q1 names the situation. Q2 asks what sits underneath it; each
+   answer points to a subject (main) and a companion subject from
+   another dimension (also), because int/a grows all three together.
+   Q3 asks what kind of start suits the person. Subjects are matched
+   by name, so options for subjects missing from the sheet are hidden. */
+/* The routing. Every hand answer leads to Euan's "Agency and ambition";
+   every heart answer to one of the three heart subjects; head is unchanged.
+   "lead" pins which resources show first for that path. */
+const SITUATIONS=[
+ {id:"choose",t:"I can't settle on what to work on, or where my skills would count most.",
+  ask:"What makes choosing hard?",opts:[
+  {t:"I'm waiting to find the perfect choice, so I never fully commit to one.",step:"Pick a direction that's good enough, and start.",s:"Agency and ambition",lead:["The 80/20 rule","Seven ways to overcome perfectionism"],
+   why:"No option will be perfect. A good-enough direction you actually pursue beats a perfect one you keep looking for."},
+  {t:"I can't be sure any choice is the best one, so I keep my options open.",step:"Get a clear way to compare the options.",s:"What's worth working on",lead:["Scale, neglectedness, tractability","Problem profiles"],
+   why:"No choice will be certain, but some are clearly better bets than others. A simple frame for comparing problems lets you commit to one."},
+  {t:"Lots of things interest me, but I can't feel which one is really mine.",step:"Find out which direction is genuinely mine.",s:"Listening inward",lead:["The International Focusing Institute","Internal double crux","Schwartz, No Bad Parts"],
+   why:"The list in your head may be fine. What's missing is a felt sense of which one you'd keep showing up for."}]},
+ {id:"act",t:"I know roughly what matters, but I overthink the next step and end up taking an action too late or none at all.",
+  ask:"What usually stops you?",opts:[
+  {t:"I know what to do; the gap is in actually starting and keeping going.",step:"Turn what I already know into a first small action.",s:"Agency and ambition",lead:["How to be more agentic","You Can Just Do Things"],
+   why:"Your thinking is done. What's left is the habit of acting before you feel ready."},
+  {t:"My reasoning goes in loops in my head.",step:"Act on a good-enough answer instead of the perfect one.",s:"Agency and ambition",lead:["The 80/20 rule","Seven ways to overcome perfectionism"],
+   why:"The loop is usually perfectionism in disguise. Most of the value is in the first good-enough answer."},
+  {t:"I worry the action could be wrong or not as impactful as I imagine, so I wait for more certainty.",step:"Learn to act well when I can't know the outcome.",s:"Reasoning under uncertainty",lead:["Summary of Cluelessness","CFAR handbook"],
+   why:"Caring about consequences is the head working well. What helps now is seeing how thoughtful people act when outcomes can't be known."},
+  {t:"Doubting whether the action is useful takes more energy than taking the action itself.",step:"Loosen the doubt and guilt that drain my energy.",s:"Listening inward",lead:["Replacing Guilt","IFS Institute","The International Focusing Institute"],
+   why:"The loop is draining you more than the task is. Loosening the guilt and doubt behind it frees the energy to act."}]},
+ {id:"sustain",t:"I start out excited, then lose sight and my heart goes out of it.",
+  ask:"When the motivation drains, what's going on?",opts:[
+  {t:"I'm not sure it was ever really mine; I chose it because it seemed important.",step:"Reconnect with what I actually care about doing.",s:"Listening inward",lead:["The International Focusing Institute","Schwartz, No Bad Parts","Internal double crux"],
+   why:"Importance can start a project but rarely sustains one. Finding out what you actually care about does."},
+  {t:"I keep thinking someone else would do this better, so why should I continue?",step:"Aim higher, instead of shrinking my part.",s:"Agency and ambition",lead:["Be more ambitious","How to be more agentic"],
+   why:"'Someone else would do it better' often means you're thinking too small about your own part."},
+  {t:"I can't see how my small contribution connects to the bigger change.",step:"See how my piece connects to the bigger change.",s:"Complexity",lead:["Introduction to Complexity"],
+   why:"In complex systems, small actions can tip big changes. Seeing how that works brings the meaning back."},
+  {t:"I'm running on empty, and rest doesn't seem to fix it.",step:"Settle my nervous system before anything else.",s:"Steadying attention",lead:["Orienting","Attention Training Technique","The Way"],
+   why:"When the tank is empty, more thinking won't refill it. Start with small practices that settle you."}]},
+ {id:"sense",t:"There appears to be so much wrong with the world that I don't know where to start understanding it.",
+  ask:"What would help you most?",opts:[
+  {t:"One map of how the crises fit together.",step:"Get one map of how the crises fit together.",s:"The metacrisis",lead:["Intro to the Metacrisis","Why are we not talking more about the metacrisis?","Meditations on Moloch"],
+   why:"You're looking for the shape of the whole, not more headlines. The metacrisis lens is one careful attempt to draw it."},
+  {t:"Understanding why things go wrong, not just what is wrong.",step:"Understand why things go wrong.",s:"The metacrisis",lead:["Meditations on Moloch","Extreme power concentration","Intro to the Metacrisis"],
+   why:"Many crises share the same root: systems that push everyone toward outcomes nobody in them wanted."},
+  {t:"I keep reading and learning, but never get round to acting on any of it.",step:"Stop researching and take one small action on what I already know.",s:"Agency and ambition",lead:["You Can Just Do Things","How to be more agentic"],
+   why:"You probably know enough to start. Understanding grows faster from acting than from reading."},
+  {t:"A way to stay steady, because learning about it leaves me feeling anxious and desperate.",step:"Build the steadiness to take hard news in.",s:"Steadying attention",lead:["Attention Training Technique","Waking Up","Orienting"],
+   why:"Staying with hard information takes steadiness, and steadiness can be trained."}]},
+ {id:"others",t:"I have ideas about what should change, but things fall apart when I need to involve other people in solving problems with me.",
+  ask:"Where does it usually go wrong?",opts:[
+  {t:"My own emotional load spills into how I work with people.",step:"Meet my own emotional load before it reaches other people.",s:"Listening inward",lead:["IFS Institute","The International Focusing Institute","Internal double crux"],
+   why:"Before the collaboration comes the inner weather. Meeting what you're carrying stops it leaking into the work."},
+  {t:"There are conversations I avoid, so tension quietly builds.",step:"Have the conversation I've been avoiding.",s:"Relating honestly",lead:["Radical Honesty Institute","Authentic relating","Transformational Connection"],
+   why:"Unspoken tension costs more than the conversation would."},
+  {t:"I hold my ideas back instead of putting them out there.",step:"Put one idea out there before it feels ready.",s:"Agency and ambition",lead:["How to be more agentic","Be more ambitious"],
+   why:"Other people can only join an idea they've heard. Share it before it feels finished."},
+  {t:"Things stay polite and guarded in the groups I'm part of.",step:"Bring more honesty into how my group relates.",s:"Relating honestly",lead:["Transformational Connection","Authentic relating","Radical Honesty Institute"],
+   why:"Groups solve hard problems once people can say what is actually going on."},
+  {t:"The structures we work within keep blocking good ideas.",step:"Understand the structures that block good ideas.",s:"The metacrisis",lead:["Meditations on Moloch","Extreme power concentration"],
+   why:"When good people produce bad outcomes, the cause is often the structure. The head helps you see the incentives at play."}]}
+];
+
+/* Q3: the same three answers for everyone, one per dimension. */
+const Q3={intro:"Picture yourself a year from now, unstuck and doing good in a way that feels right.",
+ ask:"Looking back, what do you think made the difference?",
+ opts:{hand:"I stopped waiting for the perfect plan and just did the next thing.",
+  head:"I stopped focusing on one piece at a time and stepped back to understand how the whole system fits together.",
+  heart:"I stopped pushing through on willpower and listened to what I actually wanted."}};
+
+/* For a Q3 pick whose dimension differs from the Q2 answer:
+   the step each situation offers in that dimension. */
+const SIT_STEPS={
+ choose:{
+  hand:{t:"Pick a direction that's good enough, and start.",s:"Agency and ambition",lead:["The 80/20 rule","How to be more agentic"],
+   why:"No option will be perfect. A good-enough direction you actually pursue beats a perfect one you keep looking for."},
+  head:{t:"Compare the options by scale, neglectedness and tractability.",s:"What's worth working on",lead:["Scale, neglectedness, tractability","Problem profiles"],
+   why:"A simple frame for comparing problems turns an endless list into a choice you can stand behind."},
+  heart:{t:"Notice which direction I keep being drawn back to.",s:"Listening inward",lead:["The International Focusing Institute","Internal double crux","Schwartz, No Bad Parts"],
+   why:"Your body often knows which option is yours before your reasoning does."}},
+ act:{
+  hand:{t:"Take one small action this week, before I feel ready.",s:"Agency and ambition",lead:["How to be more agentic","You Can Just Do Things"],
+   why:"Your thinking is done. What's left is the habit of acting before you feel ready."},
+  head:{t:"Learn how thoughtful people act when outcomes can't be known.",s:"Reasoning under uncertainty",lead:["Summary of Cluelessness","CFAR handbook"],
+   why:"Caring about consequences is the head working well. What helps now is a way to act anyway."},
+  heart:{t:"Loosen the doubt and guilt that drain my energy.",s:"Listening inward",lead:["Replacing Guilt","IFS Institute","The International Focusing Institute"],
+   why:"The loop costs more than the task. Loosening it frees the energy to act."}},
+ sustain:{
+  hand:{t:"Aim higher, instead of shrinking my part.",s:"Agency and ambition",lead:["Be more ambitious","How to be more agentic"],
+   why:"Motivation often fades when the goal is too small to matter to you."},
+  head:{t:"See how my piece fits into the bigger picture.",s:"The metacrisis",lead:["Intro to the Metacrisis","Meditations on Moloch"],
+   why:"Meaning often comes back once you can see the whole your work is part of."},
+  heart:{t:"Reconnect with what I actually care about doing.",s:"Listening inward",lead:["The International Focusing Institute","Schwartz, No Bad Parts","Internal double crux"],
+   why:"Importance can start a project but rarely sustains one. Care does."}},
+ sense:{
+  hand:{t:"Stop researching and take one small action on what I already know.",s:"Agency and ambition",lead:["You Can Just Do Things","How to be more agentic"],
+   why:"You probably know enough to start. Understanding grows faster from acting than from reading."},
+  head:{t:"Get one map of how the crises fit together.",s:"The metacrisis",lead:["Intro to the Metacrisis","Why are we not talking more about the metacrisis?","Meditations on Moloch"],
+   why:"You're looking for the shape of the whole. The head offers careful attempts to draw it."},
+  heart:{t:"Build the steadiness to take hard news in.",s:"Steadying attention",lead:["Attention Training Technique","Waking Up","Orienting"],
+   why:"Staying with hard information takes steadiness, and steadiness can be trained."}},
+ others:{
+  hand:{t:"Put one idea out there before it feels ready.",s:"Agency and ambition",lead:["How to be more agentic","The 80/20 rule"],
+   why:"Other people can only join an idea they've heard. Share it before it feels finished."},
+  head:{t:"Understand the incentives and structures at play.",s:"The metacrisis",lead:["Meditations on Moloch","Extreme power concentration"],
+   why:"When good people produce bad outcomes, the cause is often the structure."},
+  heart:{t:"Bring more honesty into how I relate to the people I work with.",s:"Relating honestly",lead:["Transformational Connection","Authentic relating","Radical Honesty Institute"],
+   why:"Collaboration gets easier once what is actually going on can be said."}}
+};
+
+/* which part of the framework each subject belongs to, used for the
+   picture and labels even if the live sheet still tags it differently */
+const FRAME={"Agency and ambition": "hand", "Listening inward": "heart", "Steadying attention": "heart", "Relating honestly": "heart", "What's worth working on": "head", "Reasoning under uncertainty": "head", "The metacrisis": "head", "Complexity": "head"};
+
+const DIM={hand:{name:"the hand"},head:{name:"the head"},heart:{name:"the heart"}};
+
+/* ================= sheet loading (unchanged contract) ================= */
+function parseCSV(text){
+ const rows=[];let row=[],field="",q=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(q){
+   if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else q=false; } else field+=c;
+  }else{
+   if(c==='"')q=true;
+   else if(c===",")
+    {row.push(field);field="";}
+   else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}
+   else if(c!=="\r")field+=c;
+  }
+ }
+ if(field.length||row.length){row.push(field);rows.push(row);}
+ return rows;
+}
+
+function buildFromRows(rows){
+ if(!rows.length)return null;
+ const head=rows[0].map(s=>s.trim().toLowerCase());
+ const ix=n=>head.indexOf(n);
+ const iCol=ix("column"),iSub=ix("subject"),iType=ix("type"),iTitle=ix("title"),
+       iUrl=ix("url"),iDesc=ix("description"),iCare=ix("caution"),iSubDesc=ix("subject_description");
+ if(iCol<0||iSub<0||iTitle<0)return null;
+ const out={};
+ COLS.forEach(c=>out[c]={title:FALLBACK[c].title,def:FALLBACK[c].def,groups:[]});
+ let n=0;
+ for(let r=1;r<rows.length;r++){
+  const row=rows[r]; if(!row||row.length<2)continue;
+  const c=(row[iCol]||"").trim().toLowerCase();
+  const title=(row[iTitle]||"").trim();
+  if(!COLS.includes(c)||!title)continue;
+  const sub=(row[iSub]||"").trim()||"Other";
+  let g=out[c].groups.find(x=>x.g===sub);
+  if(!g){g={g:sub,d:(iSubDesc>=0?(row[iSubDesc]||"").trim():""),items:[]};out[c].groups.push(g);}
+  else if(!g.d&&iSubDesc>=0)g.d=(row[iSubDesc]||"").trim();
+  const it={t:title,f:((iType>=0?(row[iType]||"").trim():"")||"article").toLowerCase(),
+            b:iDesc>=0?(row[iDesc]||"").trim():""};
+  const u=iUrl>=0?(row[iUrl]||"").trim():""; if(u)it.u=u;
+  const care=iCare>=0?(row[iCare]||"").trim():""; if(care)it.care=care;
+  g.items.push(it); n++;
+ }
+ if(n<20)return null;
+ if(COLS.some(c=>!out[c].groups.length))return null;
+ return out;
+}
+
+async function loadSheet(){
+ if(!SHEET_URL)return;
+ try{
+  const res=await fetch(SHEET_URL,{cache:"no-store"});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const built=buildFromRows(parseCSV(await res.text()));
+  if(!built)throw new Error("the sheet did not parse into a usable library");
+  DATA=built; derive();
+  if(col&&!DATA[col])col=null;
+  render(false);
+  console.info("Toolkit: loaded "+ALL.length+" entries from the shared sheet.");
+ }catch(e){
+  console.warn("Toolkit: showing the copy built into this file. "+e.message);
+ }
+}
+
+/* ================= state ================= */
+let mode="home";            // home | quiz | refine | result | browse
+let col=null,grp=null,q="",fmts=new Set(),ddOpen=false;
+let step=0,sit=null,opt=null,choice=null; // step 0..2 through the questions
+/* Q3 options: the Q2 answer's own step, then the situation's steps for the other two dimensions */
+/* map a dimension picked in Q3 to a step for this person */
+function stepFor(d){
+ if(dimOf(opt.s)===d)return {t:opt.step,s:opt.s,lead:opt.lead,why:opt.why,src:"block",d};
+ let x=(SIT_STEPS[sit.id]||{})[d];
+ return x?{...x,src:"other",d}:null;
+}
+const stage=document.getElementById("stage");
+
+function dimOf(name){return FRAME[name]||"heart";}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function findGroup(name){for(const c of COLS){const g=DATA[c].groups.find(x=>x.g===name);if(g)return{c,g};}return null;}
+
+/* ================= shared bits ================= */
+function pass(it){
+ if(fmts.size&&!fmts.has(it.f))return false;
+ if(q){const s=(it.t+" "+(it.b||"")+" "+it.grp).toLowerCase();if(!s.includes(q.toLowerCase()))return false;}
+ return true;
+}
+const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function entryHTML(it,showWhere,role){
+ const user=!!it.own, T=user?esc(it.t):it.t, B=user?esc(it.b):it.b;
+ const title=(it.u&&it.v!==false)?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${T}</a>`:T;
+ const tk=(it.v===false&&it.f!=="book")?` <span class="tk">link tk</span>`:"";
+ const meta=[];
+ if(showWhere)meta.push(DATA[it.col].title);
+ if(user)meta.push(it.own===ME?"Added by you":"Added by the community");
+ const rm=IS_OWNER&&it.id?`<button class="rm" data-id="${it.id}">Remove</button>`:"";
+ return `<div class="entry">
+  ${it.id&&VOTING?voteHTML(it):""}
+  <div class="body">
+  ${role?`<div class="role">${role}</div>`:""}
+  <div class="t">${title}${tk}</div>
+  ${B?`<div class="b">${B}</div>`:""}
+  ${it.care?`<div class="care">${it.care}</div>`:""}
+  ${meta.length||rm?`<div class="meta">${meta.map(m=>`<span>${m}</span>`).join("")}${rm}</div>`:""}
+  </div>
+ </div>`;
+}
+function controls(){
+ const n=fmts.size;
+ const label=n?`Type: ${[...fmts].join(", ")}`:"Filter by type";
+ return `<div class="bar">
+  <div class="dd">
+   <button class="ddbtn" id="ddbtn" aria-expanded="${ddOpen}">${label}<span class="caret">&#9662;</span></button>
+   <div class="ddpanel" id="ddpanel"${ddOpen?"":" hidden"}>
+    <div class="ddhead">Filter by type</div>
+    ${FORMATS.map(f=>`<label><input type="checkbox" value="${f}"${fmts.has(f)?" checked":""}><span>${f}</span></label>`).join("")}
+    <div class="ddfoot"><button type="button" class="ddclear">Clear all</button><button type="button" class="ddapply">Apply</button></div>
+   </div>
+  </div>
+  ${n?`<button class="ddreset">Showing ${n} type${n===1?"":"s"} &#215;</button>`:""}
+ </div>`;
+}
+function wireControls(){
+ const btn=document.getElementById("ddbtn"),panel=document.getElementById("ddpanel");
+ if(!btn)return;
+ btn.onclick=e=>{e.stopPropagation();ddOpen=!ddOpen;panel.hidden=!ddOpen;btn.setAttribute("aria-expanded",ddOpen);};
+ panel.onclick=e=>e.stopPropagation();
+ panel.querySelector(".ddapply").onclick=()=>{
+  const picked=[...panel.querySelectorAll("input:checked")].map(i=>i.value);
+  fmts=new Set(picked);ddOpen=false;render();};
+ panel.querySelector(".ddclear").onclick=()=>{
+  panel.querySelectorAll("input").forEach(i=>i.checked=false);};
+ const reset=document.querySelector(".ddreset");
+ if(reset)reset.onclick=()=>{fmts=new Set();ddOpen=false;render();};
+ document.onclick=()=>{if(ddOpen){ddOpen=false;panel.hidden=true;btn.setAttribute("aria-expanded",false);}};
+ document.onkeydown=e=>{if(e.key==="Escape"&&ddOpen){ddOpen=false;panel.hidden=true;}};
+}
+const TYPE_ORDER=["practice","tool","community","directory","guide","article","site","paper","talk","podcast","book"];
+const TYPE_LABEL={practice:"Practices",tool:"Tools",community:"Communities and events",
+ directory:"Directories",guide:"Guides and handbooks",article:"Articles",site:"Sites and archives",
+ paper:"Papers",talk:"Talks",podcast:"Podcasts",book:"Books"};
+const ROLE={practice:"Try this",tool:"Try this",community:"Find people",directory:"Find people",
+ guide:"Read",article:"Read",site:"Explore",paper:"Read",talk:"Watch or listen",podcast:"Listen",book:"Go deeper"};
+
+const backBtn=document.getElementById("back");
+function setBack(label,fn){backBtn.hidden=false;
+ backBtn.innerHTML=`<span class="arrow">&#8592;</span>${label}`;backBtn.onclick=fn;}
+function hideBack(){backBtn.hidden=true;backBtn.onclick=null;}
+
+function groupedEntries(items){
+ const buckets={};
+ items.forEach(it=>{(buckets[it.f]=buckets[it.f]||[]).push(it);});
+ const order=[...TYPE_ORDER.filter(t=>buckets[t]),...Object.keys(buckets).filter(t=>!TYPE_ORDER.includes(t))];
+ return order.map(t=>`<h3 class="typehead">${TYPE_LABEL[t]||t}</h3>`+
+   buckets[t].map(i=>entryHTML(i,false)).join("")).join("");
+}
+
+/* three overlapping circles; main one filled, companion dashed */
+function venn(hi,big,half){
+ const C={hand:[100,72],head:[70,124],heart:[130,124]};
+ const L={hand:[100,42],head:[50,146],heart:[150,146]};
+ const cls=c=>c===hi?"on":(c===half?"half":"");
+ return `<svg viewBox="0 0 200 196" class="venn${big?" big":""}" role="img" aria-label="Hand, head and heart${hi?", with "+hi+" highlighted":""}">
+  ${COLS.map(c=>`<circle cx="${C[c][0]}" cy="${C[c][1]}" r="56" class="${cls(c)}"/>`).join("")}
+  ${COLS.map(c=>`<text x="${L[c][0]}" y="${L[c][1]}" text-anchor="middle" class="${cls(c)}">${DATA[c].title}</text>`).join("")}
+ </svg>`;
+}
+
+/* links that belong to the same technique; a result shows only one link per technique */
+const TECH={"The International Focusing Institute":"focusing","Focusing events and trainers":"focusing","Gendlin, Focusing":"focusing",
+ "IFS Institute":"ifs","Schwartz, No Bad Parts":"ifs","Replacing Guilt":"guilt","Distilling Replacing Guilt":"guilt",
+ "Radical Honesty Institute":"rh","Blanton, Radical Honesty":"rh","Dharma Seed":"med","Waking Up":"med","The Way":"med",
+ "Summary of Cluelessness":"clueless","Greaves, Evidence, cluelessness and the long term":"clueless","Greaves, Cluelessness":"clueless","Greaves on the 80,000 Hours podcast":"clueless",
+ "Introduction to Complexity":"complexity","Introduction to Complexity, the video lectures":"complexity","Complexity Explorer":"complexity"};
+const techOf=i=>TECH[i.t]||i.t;
+
+/* ================= community links and votes =================
+   Every link sits in one flat list per column. Links from the sheet start
+   with 2 votes; links people add start at 0 (plus their own upvote).
+   Up and down votes are kept per person in the artifact's shared store.
+   Results draw links at random, weighted by their score, so the
+   best-liked links come up most often and new ones still get seen. */
+const BASE=2;
+let LINKS=[], ADDED={}, VOTES={}, HIDDEN=new Set(), myVotes={};
+let DB=null, ME=null, CAN_WRITE=false, IS_OWNER=false, LIVE="off"; // off | loading | live | slow
+let addOpen=false, addErr="", armed=null, pend=false;
+var LINKS_READY=true;
+const slug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
+function rebuildLinks(){
+ const out=[],seen=new Set();
+ COLS.forEach(c=>DATA[c].groups.forEach(g=>g.items.forEach(i=>{
+  const id="s-"+slug(i.t); if(seen.has(id))return; seen.add(id);
+  out.push({...i,id,col:c,base:BASE});})));
+ if(false)Object.entries(ADDED).forEach(([uid,arr])=>(Array.isArray(arr)?arr:[]).forEach(l=>{
+  if(!l||typeof l.id!=="string"||seen.has(l.id)||!COLS.includes(l.col))return;
+  if(!/^https?:\/\//i.test(String(l.u||"")))return;
+  seen.add(l.id);
+  out.push({id:l.id,col:l.col,t:String(l.t||"").slice(0,160),u:String(l.u),b:String(l.b||"").slice(0,400),
+   f:typeof l.f==="string"?l.f.slice(0,20):"article",base:0,own:uid,at:l.at||0});}));
+ LINKS=out.filter(l=>!HIDDEN.has(l.id));
+}
+function score(l){
+ return l.base+(TOTALS[l.id]||0)-(SAVED[l.id]||0)+(myVotes[l.id]||0);
+}
+const byId=id=>LINKS.find(l=>l.id===id);
+function voteHTML(l){
+ const m=myVotes[l.id]||0, dis=CAN_WRITE?"":" disabled";
+ const tip=CAN_WRITE?"":` title="Voting works in the shared version of the toolkit"`;
+ return `<div class="vote" data-id="${l.id}"${tip}>
+  <button class="up${m===1?" on":""}" data-d="1" aria-label="Vote up: this helped" aria-pressed="${m===1}"${dis}>&#9650;</button>
+  <span class="sc" aria-label="${score(l)} votes">${score(l)}</span>
+  <button class="down${m===-1?" on":""}" data-d="-1" aria-label="Vote down: this didn't help" aria-pressed="${m===-1}"${dis}>&#9660;</button></div>`;
+}
+/* weighted draw: higher score, more often; never two links for one technique; links at 0 or below drop out */
+function pickFor(c,n,skip){
+ skip=skip||[];const chosen=[];
+ const pool=LINKS.filter(l=>l.col===c&&score(l)>0);
+ const ok=l=>!chosen.some(x=>techOf(x)===techOf(l))&&!skip.some(x=>techOf(x)===techOf(l));
+ while(chosen.length<n){
+  const cand=pool.filter(ok); if(!cand.length)break;
+  let r=Math.random()*cand.reduce((a,l)=>a+score(l),0), got=cand[cand.length-1];
+  for(const l of cand){r-=score(l);if(r<=0){got=l;break;}}
+  chosen.push(got);
+ }
+ return chosen;
+}
+let writeQ=Promise.resolve();
+function vote(id,d){
+ if(!VOTING||!ME)return;
+ const nv=myVotes[id]===d?0:d;
+ if(nv)myVotes[id]=nv; else delete myVotes[id];
+ render(false);
+ writeQ=writeQ.then(()=>fetch(VOTE_API+"/api/vote",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({voter:ME,link:id,value:nv})}))
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);
+   TOTALS[id]=(TOTALS[id]||0)-(SAVED[id]||0)+nv; if(nv)SAVED[id]=nv; else delete SAVED[id];})
+  .catch(e=>{console.warn("Three Doors: vote not saved",e&&e.message);
+   if(SAVED[id])myVotes[id]=SAVED[id]; else delete myVotes[id]; render(false);});
+}
+async function addLink(form){
+ const f=new FormData(form);
+ const t=String(f.get("t")||"").trim(), u=String(f.get("u")||"").trim(), b=String(f.get("b")||"").trim();
+ const ty=String(f.get("f")||"article"), c=String(f.get("c")||col);
+ if(!t){addErr="Give the link a title.";render(false);return;}
+ if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)){addErr="Add the full web address, starting with https://";render(false);return;}
+ if(LINKS.some(l=>l.u&&l.u.replace(/\/$/,"")===u.replace(/\/$/,""))){addErr="That link is already in the toolkit. Give it a vote instead.";render(false);return;}
+ const id="u-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const mine=[...(ADDED[ME]||[]),{id,col:COLS.includes(c)?c:col,t:t.slice(0,160),u,b:b.slice(0,400),f:ty,at:Date.now()}];
+ const btn=form.querySelector("button[type=submit]"); if(btn)btn.disabled=true;
+ try{
+  await DB.doc("added/"+ME).set({links:mine});
+  ADDED[ME]=mine; myVotes[id]=1; rebuildLinks();
+  addErr=""; addOpen=false; pend=false;
+  render(false); saveVotes();
+ }catch(e){
+  addErr=e&&e.code==="quota_exceeded"?"The toolkit is full right now, so new links can't be added.":
+   e&&e.code==="invalid_argument"?"You don't have permission to add links here.":"That didn't save. Try again in a moment.";
+  if(btn)btn.disabled=false; render(false);
+ }
+}
+async function removeLink(id){
+ const l=byId(id); if(!l||!IS_OWNER||!DB)return;
+ try{
+  if(l.own){const arr=(ADDED[l.own]||[]).filter(x=>x.id!==id);await DB.doc("added/"+l.own).set({links:arr});ADDED[l.own]=arr;}
+  else{HIDDEN.add(id);await DB.doc("mod/hidden").set({ids:[...HIDDEN]});}
+  rebuildLinks(); render(false);
+ }catch(e){console.warn("Toolkit: not removed",e);}
+}
+/* the add form must not be wiped by live updates while someone is typing */
+function formBusy(){const f=document.getElementById("addform");
+ return !!f&&([...f.querySelectorAll("input,textarea")].some(i=>i.value.trim())||f.contains(document.activeElement));}
+function refresh(){if(formBusy()){pend=true;return;}render(false);}
+/* Votes live on the int/a server (the same Railway app as Career Prism).
+   Each browser gets a random voter id; a vote is -1, 0 or +1 per link.
+   If the server can't be reached, the arrows stay hidden and the page works as before. */
+const VOTE_API=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://localhost:5000":"https://emc031githubio-production.up.railway.app";
+let VOTING=false, TOTALS={}, SAVED={};
+function voterId(){
+ try{let v=localStorage.getItem("threeDoorsVoter");
+  if(!v){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));
+   localStorage.setItem("threeDoorsVoter",v);}
+  return /^[A-Za-z0-9-]{16,64}$/.test(v)?v:null;}catch(e){return null;}
+}
+async function connect(){
+ ME=voterId(); if(!ME)return;
+ try{
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),8000);
+  const res=await fetch(VOTE_API+"/api/votes?voter="+encodeURIComponent(ME),{signal:ctl.signal,cache:"no-store"});
+  clearTimeout(t);
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const j=await res.json();
+  TOTALS=j.totals||{}; SAVED=j.mine||{}; myVotes={...SAVED};
+  VOTING=true; CAN_WRITE=true; DB=true;
+  render(false);
+ }catch(e){console.info("Three Doors: votes unavailable, showing the list without them.",e&&e.message);}
+}
+
+/* ================= render ================= */
+function render(scroll=true){
+ const mast=document.getElementById("mast");
+ const top=()=>{if(scroll)window.scrollTo({top:0,behavior:"instant"});};
+
+ // ---- home ----
+ if(mode==="home"){
+  mast.className="masthead";
+  mast.innerHTML=`<p class="kicker"><a href="/">Integral Altruism</a> &middot; a short questionnaire</p>
+   <h1 class="display">Three Doors</h1>
+   <p class="deck">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</p>`;
+  setBack("integralaltruism.com",()=>{location.href="/";});
+  stage.innerHTML=`<section class="start">
+    <div class="startpic">${venn(null,true)}</div>
+    <div>
+     <h2 class="display">Find where to start</h2>
+     <p>The hand gets things done, the head maps the world, and the heart connects us to what matters. Integral altruism asks for all three, and most of us get stuck where one of them is missing.</p>
+     <p>Three short questions, about where you are stuck, why, and what would make the difference, point you to one first step and a few resources for it.</p>
+     <button class="btn" id="go">Start the questions</button>
+     <span class="mins">About a minute</span>
+    </div>
+   </section>
+`;
+  document.getElementById("go").onclick=()=>{mode="quiz";step=0;sit=null;opt=null;choice=null;render();};
+  top();return;
+ }
+
+ // ---- the three questions ----
+ if(mode==="quiz"){
+  mast.className="masthead contextual";mast.innerHTML="";
+  let head,echo="",opts,picked,onPick;
+  if(step===0){
+   head="Which of these is closest to where you are today?";
+   opts=SITUATIONS.map(x=>({t:x.t,v:x.id}));
+   picked=sit&&sit.id;
+   onPick=v=>{if(!sit||sit.id!==v){opt=null;choice=null;}sit=SITUATIONS.find(x=>x.id===v);step=1;render();};
+   setBack("Home",()=>{mode="home";render();});
+  }else if(step===1){
+   head=sit.ask;echo=`<p class="echo">${sit.t}</p>`;
+   opts=sit.opts.map(o=>({t:o.t,v:String(sit.opts.indexOf(o))}));
+   picked=opt?String(sit.opts.indexOf(opt)):null;
+   onPick=v=>{const n=sit.opts[+v];if(n!==opt)choice=null;opt=n;step=2;render();};
+   setBack("Previous question",()=>{step=0;render();});
+  }else{
+   head=Q3.intro+" "+Q3.ask;
+   opts=COLS.filter(c=>stepFor(c)).map(c=>({t:Q3.opts[c],v:c}));
+   picked=choice?choice.d:null;
+   onPick=v=>{choice=stepFor(v);mode="result";render();};
+   setBack("Previous question",()=>{step=1;render();});
+  }
+  stage.innerHTML=`<div class="quiz">
+    <div class="qstep">Question ${step+1} of 3</div>
+    <div class="progress" aria-hidden="true"><span style="width:${(step/3)*100}%"></span></div>
+    ${echo}
+    <h2 class="qtext display">${head}</h2>
+    <div class="opts">${opts.map(o=>`<button class="opt${picked===o.v?" picked":""}" data-v="${o.v}">${o.t}</button>`).join("")}</div>
+   </div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>onPick(b.dataset.v));
+  top();return;
+ }
+
+ // ---- result ----
+ if(mode==="result"){
+  if(!choice){mode="quiz";step=2;render();return;}
+  const d=choice.d||dimOf(choice.s);
+  // companion: if they picked their own block step, pair with another dimension; otherwise keep the block close
+  let comp,compHead,compWhy;
+  if(choice.src==="block"){
+   const other=COLS.filter(c=>c!==choice.d).map(stepFor).find(x=>x);
+   comp=other;compHead=other?"Alongside it, from "+DIM[dimOf(other.s)].name:"";
+   compWhy="Integral altruism grows the hand, head and heart together, so pair your first step with one thing from another side.";
+  }else{
+   comp={s:opt.s,lead:opt.lead};compHead="And for what's in the way";
+   compWhy="You said this is what makes it hard today, so keep one thing for it close.";
+  }
+  const cd=comp?dimOf(comp.s):null;
+  if(!choice.picks){ /* drawn once per result, so votes don't reshuffle the page */
+   const p=pickFor(d,3); choice.picks=p.map(l=>l.id);
+   const cp=cd&&cd!==d?pickFor(cd,1,p)[0]:null; choice.comp=cp?cp.id:null;
+  }
+  const picks=choice.picks.map(byId).filter(Boolean);
+  const cPick=choice.comp?byId(choice.comp):null;
+  const nAll=LINKS.filter(l=>l.col===d).length;
+  mast.className="masthead contextual";
+  mast.innerHTML=`<div class="restop">
+    <div><div class="echo ft"><span class="fromto">Today</span><span>${sit.t}</span><span class="fromto">Because</span><span>${opt.t}</span></div>
+     <h1 class="display">${choice.t}</h1>
+     <p class="deck">${choice.why}</p></div>
+    <div class="respic">${venn(d,false,cd&&cd!==d?cd:null)}</div></div>`;
+  setBack("Change my answers",()=>{mode="quiz";step=2;render();});
+  stage.innerHTML=`<section class="focus">
+     <h2 class="display">Start with these, from ${DIM[d].name}</h2>
+     <p class="fd">${DATA[d].def}</p>
+     <div class="picks">${picks.map(it=>entryHTML(it,false,ROLE[it.f]||"Read")).join("")}</div>
+     ${VOTING?`<p class="mins" style="margin:.8rem 0 0">Vote a link up if it helped, down if it didn't. Links with more votes come up more often.</p>`:""}
+
+    </section>
+    ${cPick?`<section class="focus alongside">
+     <h2 class="display">${compHead}</h2>
+     <p class="fd">${compWhy}</p>
+     <div class="picks">${entryHTML(cPick,false,ROLE[cPick.f]||"Read")}</div>
+
+    </section>`:""}
+    <div class="again"><button class="btn ghost" id="redo">Start the questions again</button>
+</div>`;
+  stage.querySelectorAll(".more").forEach(b=>b.onclick=()=>{mode="browse";col=b.dataset.c;fmts=new Set();addErr="";render();});
+  document.getElementById("redo").onclick=()=>{mode="quiz";step=0;sit=null;opt=null;choice=null;render();};
+  if(false)document.getElementById("lib").onclick=()=>{mode="home";render();setTimeout(()=>{const o=document.querySelector(".or");if(o)o.scrollIntoView({behavior:"smooth"});},30);};
+  top();return;
+ }
+
+ // ---- browse: a column ----
+ if(!col){mode="home";render(scroll);return;}
+ const cc=DATA[col];
+ mast.className="masthead contextual";
+ mast.innerHTML=`<h1 class="display">${cc.title}</h1>
+   <span class="banner"><img src="${IMG[col]}" alt=""></span>
+   <p class="deck">${cc.def}</p>`;
+ setBack(opt?"Back to my result":"Home",()=>{col=null;fmts=new Set();mode=opt?"result":"home";render();});
+ const all=LINKS.filter(l=>l.col===col).sort((a,b)=>score(b)-score(a)||(b.at||0)-(a.at||0)||a.t.localeCompare(b.t));
+ const items=all.filter(l=>pass({...l,grp:""}));
+ const types=[...new Set([...FORMATS,"article","guide","book","practice","community","talk","podcast","site","tool"])].sort();
+ const note=!DB?`<p class="note">Voting works in the shared version of the toolkit. Here you can browse the list.</p>`:
+  LIVE==="slow"?`<p class="note">The shared votes can't be reached right now, so the numbers may be out of date.</p>`:
+  !CAN_WRITE?`<p class="note">You can browse and see the votes. To vote you need contributor access to the toolkit.</p>`:"";
+ const form="";
+ stage.innerHTML=note+form+`<div class="listhead">${controls()}<span class="mins">Most votes first</span></div>`+
+  (items.length?items.map(i=>entryHTML(i,false)).join(""):`<p class="empty">Nothing here with that filter applied.</p>`);
+ wireControls();
+ const fm=document.getElementById("addform");
+ if(fm){
+  fm.onsubmit=e=>{e.preventDefault();addLink(fm);};
+  fm.closest("details").ontoggle=e=>{addOpen=e.target.open;};
+  fm.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!formBusy()){pend=false;render(false);}},0));
+ }
+ top();
+}
+/* votes and removals, wired once for every view */
+stage.addEventListener("click",e=>{
+ const v=e.target.closest(".vote button");
+ if(v){vote(v.closest(".vote").dataset.id,+v.dataset.d);return;}
+ const r=e.target.closest(".rm");
+ if(r){const id=r.dataset.id;
+  if(armed===id){armed=null;removeLink(id);}
+  else{armed=id;r.textContent="Click again to remove";r.classList.add("arm");}}
+});
+rebuildLinks();
+render();
+loadSheet();
+connect();
+</script>
+</body>
+</html>

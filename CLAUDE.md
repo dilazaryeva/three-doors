@@ -50,6 +50,9 @@ source career_prism/venv/bin/activate
 python career_prism/server.py
 # then open career_prism/index.html in a browser (no password required locally)
 ```
+- `three_doors/` — the Three Doors questionnaire, live at `integralaltruism.com/three_doors` and linked from a banner under Career Prism on the home page. One static `index.html` (inline CSS/JS, the site's design tokens and fonts). Three questions (where you are stuck, why, what would make the difference) route to the hand, head or heart, then show a first step, three resources from that side and one from another side. The resource list is built into the page (`FALLBACK`), and it also tries to load a published Google Sheet (`SHEET_URL`) and falls back to the built-in copy if that fails.
+  - **Votes:** each resource has up/down arrows. Votes are stored by the Career Prism Railway server (`career_prism/votes.py`, see below), keyed by a random voter id the browser keeps in `localStorage`. Every resource starts at 2; results draw resources at random weighted by score, so well-liked ones come up more often and anything at 0 or below stops appearing. If the server can't be reached the arrows are simply hidden. `VOTE_API` switches between `localhost:5000` and the Railway URL like Career Prism's `BACKEND_URL`.
+  - `career_prism/votes.py` — Flask blueprint registered in `server.py`, separate from the Career Prism logic. `GET /api/votes?voter=ID` returns `{totals, mine}`; `POST /api/vote` takes `{voter, link, value}` with value -1, 0 (remove) or 1. Stored in SQLite at `VOTES_DB` (default `career_prism/votes.db`, gitignored). **On Railway, mount a volume (e.g. at `/data`) and set `VOTES_DB=/data/votes.db`**, otherwise votes are wiped on every redeploy.
 - `CNAME` — sets custom domain to `integralaltruism.com`
 
 ## Design tokens (CSS variables in `index.html`)
