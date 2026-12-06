@@ -710,7 +710,7 @@ async function loadSheet(){
 }
 
 /* ================= state ================= */
-let mode="home";            // home | quiz | refine | result | browse
+let mode="quiz";            // opens straight on the first question; quiz | result
 let col=null,grp=null,q="",fmts=new Set(),ddOpen=false;
 let step=0,sit=null,opt=null,choice=null; // step 0..2 through the questions
 /* Q3 options: the Q2 answer's own step, then the situation's steps for the other two dimensions */
@@ -978,7 +978,7 @@ function render(scroll=true){
    opts=SITUATIONS.map(x=>({t:x.t,v:x.id}));
    picked=sit&&sit.id;
    onPick=v=>{if(!sit||sit.id!==v){opt=null;choice=null;}sit=SITUATIONS.find(x=>x.id===v);step=1;render();};
-   setBack("Home",()=>{mode="home";render();});
+   setBack("integralaltruism.com",()=>{location.href="/";});
   }else if(step===1){
    head=sit.ask;echo=`<p class="echo">${sit.t}</p>`;
    opts=sit.opts.map(o=>({t:o.t,v:String(sit.opts.indexOf(o))}));
@@ -993,6 +993,7 @@ function render(scroll=true){
    setBack("Previous question",()=>{step=1;render();});
   }
   stage.innerHTML=`<div class="quiz">
+    <p class="kicker"><a href="/">Integral Altruism</a> &middot; Three Doors</p>
     <div class="qstep">Question ${step+1} of 3</div>
     <div class="progress" aria-hidden="true"><span style="width:${(step/3)*100}%"></span></div>
     ${echo}
@@ -1027,7 +1028,7 @@ function render(scroll=true){
   const nAll=LINKS.filter(l=>l.col===d).length;
   mast.className="masthead contextual";
   mast.innerHTML=`<div class="restop">
-    <div><div class="echo ft"><span class="fromto">Today</span><span>${sit.t}</span><span class="fromto">Because</span><span>${opt.t}</span></div>
+    <div>
      <h1 class="display">${choice.t}</h1>
      <p class="deck">${choice.why}</p></div>
     <div class="respic">${venn(d,false,cd&&cd!==d?cd:null)}</div></div>`;

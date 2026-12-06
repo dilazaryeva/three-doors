@@ -297,7 +297,7 @@
       background: var(--ink-muted);
     }
 
-    /* ── TOOL PROMOS (Career Prism, Three Doors) ── */
+    /* ── CAREER PRISM PROMO ── */
     .festival-banner {
       padding: 0 2rem 3.5rem;
       position: relative;
@@ -359,6 +359,49 @@
     }
     .festival-banner-link::after { content: ' →'; }
     .festival-banner-link:hover { background: var(--accent-deep); color: var(--bg); }
+
+    /* ── THREE DOORS (quieter tile in the style of the link tiles) ── */
+    .tool-tile-wrap {
+      padding: 0 2rem 3.5rem;
+      margin-top: -1rem;
+    }
+
+    .tool-tile {
+      display: block;
+      padding: 1.4rem 1.75rem 1.5rem;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tool-tile:hover { background: var(--accent-light); border-color: var(--accent); }
+
+    .tool-tile-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .tool-tile-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+    }
+    .tool-tile-title::after { content: ' →'; color: var(--accent); }
+
+    .tool-tile-desc {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
 
     /* ── LINK TILES (large buttons below the group photo) ── */
     .link-tiles {
@@ -629,15 +672,12 @@
     </div>
   </div>
 
-  <div class="festival-banner">
-    <div class="festival-banner-inner">
-      <div class="festival-banner-text">
-        <div class="festival-banner-label">A short questionnaire</div>
-        <div class="festival-banner-title">Three Doors</div>
-        <p class="festival-banner-desc">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</p>
-      </div>
-      <a href="/three_doors" class="festival-banner-link">Try it out</a>
-    </div>
+  <div class="tool-tile-wrap">
+    <a class="tool-tile" href="/three_doors">
+      <span class="tool-tile-label">A short questionnaire</span>
+      <span class="tool-tile-title">Three Doors</span>
+      <span class="tool-tile-desc">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</span>
+    </a>
   </div>
 
   <section id="reading">
