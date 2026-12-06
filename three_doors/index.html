@@ -1036,7 +1036,6 @@ function render(scroll=true){
      <h2 class="display">Start with these, from ${DIM[d].name}</h2>
      <p class="fd">${DATA[d].def}</p>
      <div class="picks">${picks.map(it=>entryHTML(it,false,ROLE[it.f]||"Read")).join("")}</div>
-     ${VOTING?`<p class="mins" style="margin:.8rem 0 0">Vote a link up if it helped, down if it didn't. Links with more votes come up more often.</p>`:""}
 
     </section>
     ${cPick?`<section class="focus alongside">
