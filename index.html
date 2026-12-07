@@ -360,6 +360,64 @@
     .festival-banner-link::after { content: ' →'; }
     .festival-banner-link:hover { background: var(--accent-deep); color: var(--bg); }
 
+    /* ── THREE DOORS (quieter tile in the style of the link tiles) ── */
+    .tool-tile-wrap {
+      padding: 0 2rem 3.5rem;
+      margin-top: -1rem;
+    }
+
+    .tool-tile {
+      padding: 1.4rem 1.75rem 1.5rem;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-tile-text { flex: 1; min-width: 200px; }
+
+    .tool-tile-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .tool-tile-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-tile-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* outlined like the "get involved" button in the nav */
+    .tool-tile-link {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: none;
+      text-decoration: none;
+      padding: 0.6rem 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tool-tile-link::after { content: ' →'; }
+    .tool-tile-link:hover { background: var(--accent); color: var(--bg); }
+
     /* ── LINK TILES (large buttons below the group photo) ── */
     .link-tiles {
       display: grid;
@@ -626,6 +684,17 @@
         <p class="festival-banner-desc">Considering applying to a job but confused about the impact it will have on the world? This will help you consider perspectives from an array of different worldviews.</p>
       </div>
       <a href="/career_prism" class="festival-banner-link">Try it out</a>
+    </div>
+  </div>
+
+  <div class="tool-tile-wrap">
+    <div class="tool-tile">
+      <div class="tool-tile-text">
+        <div class="tool-tile-label">A short questionnaire</div>
+        <div class="tool-tile-title">Three Doors</div>
+        <p class="tool-tile-desc">Want to do good but feel stuck? Three questions show whether the cause is in how you think, feel, or act, with resources to help you move forward.</p>
+      </div>
+      <a href="/three_doors" class="tool-tile-link">Try it out</a>
     </div>
   </div>
 

@@ -28,6 +28,10 @@ except ImportError:
 app = Flask(__name__)
 CORS(app)
 
+# Votes for the Three Doors questionnaire (see votes.py); separate from Career Prism.
+from votes import votes_bp
+app.register_blueprint(votes_bp)
+
 
 async def fetch_url_text(url):
     async with async_playwright() as p:
