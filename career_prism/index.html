@@ -3,17 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Prism</title>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <title>Career Prism | Integral Altruism</title>
+  <meta name="description" content="Considering applying to a job but unsure of its impact on the world? Career Prism asks four different worldviews what they make of it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&text=%E7%9F%BD%E8%97%BB&display=swap" rel="stylesheet" />
+  <script src="../vendor/marked.min.js"></script>
   <style>
+    /* int/a design tokens (see the main site's index.html) */
     :root {
-      --bg: #f5f2ed;
-      --ink: #1a1a18;
-      --ink-muted: #5a5750;
-      --accent: #b5451b;
-      --border: #ddd9d2;
+      --bg: #f3f0e8;
+      --ink: #1b1f1a;
+      --ink-muted: #5d6157;
+      --accent: #2f5d3a;
+      --accent-deep: #1f3f28;
+      --accent-light: #e4ead3;
+      --blue: #1f4e79;
+      --terracotta: #b5451b;
+      --border: #cdc8bc;
       --max-w: 900px;
+      --serif: 'Cormorant Garamond', 'Garamond', serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,74 +35,180 @@
       font-family: 'DM Sans', sans-serif;
       font-weight: 300;
       line-height: 1.7;
-      padding: 3rem 2rem;
+      overflow-x: clip;
     }
 
-    .container { max-width: var(--max-w); margin: 0 auto; }
+    a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(47, 93, 58, 0.35); text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+    .meta {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--ink);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo img { width: 40px; height: 40px; }
+
+    #feedback-btn {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.7rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    #feedback-btn:hover { background: var(--accent); color: var(--bg); }
+
+    /* ── PAGE FRAME ── */
+    .sheet {
+      max-width: calc(var(--max-w) + 4rem);
+      margin: 0 auto;
+      min-height: calc(100vh - 56px);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ruler ticks down the right side of the frame: minor every 8px, major every 40px */
+    .sheet::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: -11px;
+      width: 10px;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        repeating-linear-gradient(to bottom, var(--blue) 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(to bottom, var(--blue) 0 1px, transparent 1px 8px);
+      background-size: 10px 100%, 5px 100%;
+      background-repeat: no-repeat;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    main { flex: 1; padding: 4rem 2rem 3.5rem; position: relative; }
+
+    .kicker { color: var(--blue); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
     h1 {
-      font-family: 'Lora', serif;
-      font-size: 2rem;
-      font-weight: 600;
-      margin-bottom: 2rem;
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
     }
 
-    .field { margin-bottom: 1.25rem; }
+    .deck { color: var(--ink-muted); font-size: 1.05rem; max-width: 56ch; margin-bottom: 2.5rem; }
+
+    /* ── FORM ── */
+    .field { margin-bottom: 1rem; }
 
     label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
     textarea, input[type="password"] {
       width: 100%;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.65rem 0.85rem;
+      background: #faf8f2;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      padding: 0.8rem 0.95rem;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.6;
       color: var(--ink);
       resize: vertical;
     }
+    textarea::placeholder, input::placeholder { color: #8b8e84; }
+    textarea:focus, input[type="password"]:focus { outline: 1px solid var(--ink); outline-offset: 3px; }
 
-    textarea:focus, input[type="password"]:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
+    .actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .hint { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-muted); }
 
-    button {
+    .btn {
       background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 0.65rem 1.5rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
+      color: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 0;
+      padding: 0.6rem 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
       cursor: pointer;
-      margin-top: 0.5rem;
+      transition: background 0.15s;
     }
+    .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+    .btn:disabled { background: var(--ink-muted); border-color: var(--ink-muted); cursor: progress; }
+    .btn.arrow::after { content: ' →'; }
 
-    button:hover { background: #8f3614; }
-    button:disabled { background: var(--ink-muted); cursor: not-allowed; }
+    .error { color: var(--terracotta); font-size: 0.9rem; margin-top: 0.75rem; }
+    .error:empty { display: none; }
 
+    /* ── RESPONSES ── */
     .responses {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
-      margin-top: 2.5rem;
+      margin-top: 3rem;
+    }
+    .responses:empty { display: none; }
+
+    .loading {
+      grid-column: 1 / -1;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--ink-muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
     }
 
     .response-box {
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      border: 1.5px solid transparent;
+      border: 1px solid var(--ink);
+      border-top: 3px solid var(--arch, var(--ink));
+      background: #faf8f2;
+      padding: 1.1rem 1.4rem 1.2rem;
       display: flex;
       flex-direction: column;
       transition: opacity 0.28s ease;
@@ -101,25 +218,32 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 0.75rem;
+      gap: 0.75rem;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
     }
 
+    .response-box .num { color: var(--arch, var(--blue)); display: block; margin-bottom: 0.1rem; }
+
     .response-box h2 {
-      font-family: 'Lora', serif;
-      font-size: 1rem;
-      font-weight: 600;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
 
     .score-badge {
-      font-family: 'Lora', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 500;
       flex-shrink: 0;
-      margin-left: 0.5rem;
+      white-space: nowrap;
     }
 
     .response-text {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       line-height: 1.7;
       transition: opacity 0.22s ease;
     }
@@ -129,157 +253,147 @@
     .response-box ul, .response-box ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
     .response-box li { margin-bottom: 0.25rem; }
     .response-box strong { font-weight: 500; }
+    .response-box h1, .response-box h2:not(.name), .response-box h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin: 1rem 0 0.4rem; letter-spacing: 0; }
 
     .response-box-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
       margin-top: auto;
-      padding-top: 0.75rem;
+      padding-top: 1rem;
     }
 
-    .what-is-link {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      text-decoration: underline;
-      line-height: 1;
-    }
+    .what-is-link { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); text-decoration-color: var(--border); }
     .what-is-link:hover { color: var(--ink); }
 
     .read-more-btn {
       background: none;
-      border: none;
-      color: var(--accent);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
       cursor: pointer;
-      padding: 0;
-      margin-top: 0;
-      line-height: 1;
-      text-decoration: underline;
     }
-    .read-more-btn:hover { background: none; color: #8f3614; }
+    .read-more-btn:hover { background: var(--accent-light); }
 
-    @media (max-width: 600px) {
-      .responses { grid-template-columns: 1fr; }
-    }
     .responses.has-expanded { grid-template-columns: 1fr; }
-    .responses.has-expanded .response-box.expanded {
-      max-width: 680px;
-      margin: 0 auto;
-      width: 100%;
-    }
+    .responses.has-expanded .response-box.expanded { max-width: 720px; margin: 0 auto; width: 100%; }
 
-    .loading { color: var(--ink-muted); font-style: italic; }
-    .error { color: #b5241b; font-size: 0.88rem; margin-top: 0.5rem; }
+    /* ── GATE AND ERROR SCREENS ── */
+    .narrow { max-width: 380px; margin: 4rem auto 0; text-align: center; }
+    .narrow h1 { font-size: 2.4rem; }
+    .narrow p { color: var(--ink-muted); margin-bottom: 1.5rem; }
+    .narrow input[type="password"] { text-align: center; margin-bottom: 0.75rem; }
+    .narrow .btn { width: 100%; }
 
-    .screen { display: none; }
-    .screen.active { display: block; }
-
-    #gate, #error-screen {
-      max-width: 360px;
-      margin: 8rem auto;
-      text-align: center;
-    }
-
-    #gate h1 { margin-bottom: 1.5rem; }
-
-    #gate input[type="password"] {
-      margin-bottom: 0.75rem;
-      text-align: center;
-    }
-
-    #gate button { width: 100%; }
-
-    #error-screen p { color: var(--ink-muted); margin-bottom: 1.25rem; }
-    #error-screen button { width: 100%; }
-
-    .app-header {
+    /* ── SPECIMEN in the margin (wide screens only), as on the home page ── */
+    .specimen { position: absolute; top: 4rem; left: 100%; width: 190px; padding-left: 1.75rem; display: none; }
+    .specimen img { display: block; margin: 0 auto 0.6rem; }
+    .specimen figcaption {
+      border-top: 1px solid var(--ink-muted);
+      margin-left: -1.75rem;
+      padding: 0.45rem 0 0 1.75rem;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
+      align-items: baseline;
     }
+    .specimen figcaption > span:first-child { color: var(--blue); }
+    .specimen .scale { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--blue); font-size: 0.6rem; }
+    .specimen .scale::before { content: ''; width: 22px; height: 4px; border: 1px solid currentColor; border-top: none; }
+    .specimen .cjk { font-family: 'Noto Serif TC', serif; font-size: 1.05rem; letter-spacing: 0.15em; color: var(--ink); }
+    @media (min-width: 1250px) { .specimen { display: block; } }
 
-    .app-header h1 { margin-bottom: 0; }
-
-    #feedback-btn {
-      background: transparent;
-      color: #2a7a2a;
-      border: 1.5px solid #2a7a2a;
-      border-radius: 6px;
-      padding: 0.45rem 1rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-left: 1rem;
-    }
-    #feedback-btn:hover { background: #eaf4ea; }
-
-    .powered-by {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem;
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.5rem 2rem 2rem;
+      border-top: 1px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 0.72rem;
       color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
+    footer .footer-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); text-decoration: none; }
 
-    .powered-by img { height: 56px; opacity: 0.55; }
-    .powered-by a { color: inherit; text-decoration: underline; }
-    .powered-by a:hover { color: var(--ink); }
+    @media (max-width: 700px) {
+      nav { padding: 0 1rem; }
+      main { padding: 2.5rem 1rem 2.5rem; }
+      footer { padding: 1.5rem 1rem 2rem; }
+      h1 { font-size: 2.2rem; }
+      .responses { grid-template-columns: 1fr; }
+      .sheet::after { display: none; }
+    }
   </style>
 </head>
 <body>
-<div id="error-screen" class="screen">
-  <h1>Connection error</h1>
-  <p>Could not reach the server. Please try again in a moment.</p>
-  <button onclick="location.reload()">Retry</button>
-</div>
 
-<div id="gate" class="screen">
-  <h1>password pls</h1>
-  <div class="field">
-    <input type="password" id="password-input" placeholder="Password…" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPassword();}" />
-  </div>
-  <button onclick="submitPassword()">Enter</button>
-  <div class="error" id="gate-error"></div>
-</div>
+<nav>
+  <a class="nav-logo" href="/"><img src="../images/logo-small-ink.svg" alt="" />integral altruism</a>
+  <a id="feedback-btn" href="#" target="_blank" rel="noopener" style="display:none">give feedback</a>
+</nav>
 
-<div id="app" class="container screen">
-  <div class="app-header">
-    <h1>Is this job good for the world?</h1>
-    <a id="feedback-btn" href="#" target="_blank" rel="noopener" style="display:none">Give Feedback</a>
-  </div>
+<div class="sheet">
+  <main>
+    <figure class="specimen" aria-hidden="true">
+      <img src="../images/specimen-diatom.webp" alt="" width="120" />
+      <figcaption class="meta"><span>04</span><span class="scale">50 µm</span><span class="cjk">矽藻</span></figcaption>
+    </figure>
 
-  <div class="field">
-    <label for="job-input">Job description</label>
-    <textarea id="job-input" rows="6" placeholder="Paste a job ad URL or job description here..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runDialogue();}"></textarea>
-  </div>
+    <div id="error-screen" class="screen narrow">
+      <p class="meta kicker">Career Prism</p>
+      <h1>Connection error</h1>
+      <p>Could not reach the server. Please try again in a moment.</p>
+      <button class="btn" onclick="location.reload()">Retry</button>
+    </div>
 
-  <button id="submit-btn" onclick="runDialogue()">Ask the archetypes</button>
-  <div class="error" id="error-msg"></div>
+    <div id="gate" class="screen narrow">
+      <p class="meta kicker">Career Prism</p>
+      <h1>Password, please</h1>
+      <div class="field">
+        <input type="password" id="password-input" placeholder="Password" aria-label="Password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPassword();}" />
+      </div>
+      <button class="btn" onclick="submitPassword()">Enter</button>
+      <div class="error" id="gate-error"></div>
+    </div>
 
-  <div class="responses" id="responses"></div>
+    <div id="app" class="screen">
+      <p class="meta kicker">Career Prism &middot; a simple career tool</p>
+      <h1>Is this job good for the world?</h1>
+      <p class="deck">Paste a job ad or a link to one. Four different worldviews will each give their verdict on the good it does, and you can read their reasoning in full.</p>
 
-  <div class="powered-by">
-    <img src="../images/logo-small-ink.svg" alt="" />
-    powered by <a id="inta-link" href="#" target="_blank" rel="noopener">integral altruism</a>
-  </div>
+      <div class="field">
+        <label for="job-input">Job description</label>
+        <textarea id="job-input" rows="6" placeholder="Paste a job ad URL or job description here…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runDialogue();}"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn arrow" id="submit-btn" onclick="runDialogue()">Ask the archetypes</button>
+        <span class="hint">Enter to send &middot; Shift+Enter for a new line</span>
+      </div>
+      <div class="error" id="error-msg"></div>
+
+      <div class="responses" id="responses"></div>
+    </div>
+  </main>
+
+  <footer>
+    <a class="footer-name" id="inta-link" href="/">integral altruism</a>
+    <span>Career Prism &middot; verdicts are written by an AI model, so treat them as a prompt for your own thinking</span>
+  </footer>
 </div>
 
 <script>
   function scoreColor(score) {
-    if (score > 0) return '#2a7a2a';
-    if (score < 0) return '#c0392b';
-    return '#5a5750';
+    if (score > 0) return 'var(--accent)';
+    if (score < 0) return 'var(--terracotta)';
+    return 'var(--ink-muted)';
   }
 
   function scoreBadgeHtml(score) {
@@ -392,9 +506,12 @@
       archetypes = await res.json();
 
       responsesEl.innerHTML = archetypes.map((a, i) => `
-        <div class="response-box" id="box-${i}" style="background:${a.bg}; border-color:${a.border}">
+        <div class="response-box" id="box-${i}" style="--arch:${a.border}">
           <div class="response-box-header">
-            <h2>${a.name}</h2>
+            <div>
+              <span class="meta num">${String(i + 1).padStart(2, "0")}</span>
+              <h2 class="name">${a.name}</h2>
+            </div>
             ${scoreBadgeHtml(a.score)}
           </div>
           ${a.error
