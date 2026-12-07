@@ -117,6 +117,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;pad
 .add .row label{flex:1 1 8rem}
 .add .err{color:var(--ink);font-size:.92rem}
 .note{color:var(--faint);font-size:.92rem;margin:0 0 1.4rem;max-width:60ch}
+.add .ok{color:var(--accent);font-size:.92rem}
+.add select{appearance:auto}
+.rv{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+.rv button{font-family:var(--mono);font-size:.72rem;border:1px solid var(--ink);padding:.3rem .8rem}
+.rv button.yes{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.rv button:hover{background:var(--wash)}.rv button.yes:hover{background:var(--accent-deep)}
+.status{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 .listhead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
 
 .entry .t{font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1.25}
@@ -739,8 +746,8 @@ function entryHTML(it,showWhere,role){
  const tk=(it.v===false&&it.f!=="book")?` <span class="tk">link tk</span>`:"";
  const meta=[];
  if(showWhere)meta.push(DATA[it.col].title);
- if(user)meta.push(it.own===ME?"Added by you":"Added by the community");
- const rm=IS_OWNER&&it.id?`<button class="rm" data-id="${it.id}">Remove</button>`:"";
+ if(user)meta.push("Suggested by the community");
+ const rm="";
  return `<div class="entry">
   ${it.id&&VOTING?voteHTML(it):""}
   <div class="body">
@@ -822,15 +829,15 @@ const TECH={"The International Focusing Institute":"focusing","Focusing events a
 const techOf=i=>TECH[i.t]||i.t;
 
 /* ================= community links and votes =================
-   Every link sits in one flat list per column. Links from the sheet start
-   with 2 votes; links people add start at 0 (plus their own upvote).
-   Up and down votes are kept per person in the artifact's shared store.
-   Results draw links at random, weighted by their score, so the
-   best-liked links come up most often and new ones still get seen. */
+   Every link sits in one flat list per column. Every link starts at 2:
+   the ones from the sheet, and suggestions once they have been approved
+   on the review screen (#review). Up and down votes are kept per person
+   on the int/a server. Results draw links at random, weighted by their
+   score, so the best-liked links come up most often. */
 const BASE=2;
-let LINKS=[], ADDED={}, VOTES={}, HIDDEN=new Set(), myVotes={};
-let DB=null, ME=null, CAN_WRITE=false, IS_OWNER=false, LIVE="off"; // off | loading | live | slow
-let addOpen=false, addErr="", armed=null, pend=false;
+let LINKS=[], ADDED=[], myVotes={};
+let ME=null, CAN_WRITE=false;
+let addOpen=false, addErr="", addOk="", pend=false, draft={};
 var LINKS_READY=true;
 const slug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
 function rebuildLinks(){
@@ -838,13 +845,13 @@ function rebuildLinks(){
  COLS.forEach(c=>DATA[c].groups.forEach(g=>g.items.forEach(i=>{
   const id="s-"+slug(i.t); if(seen.has(id))return; seen.add(id);
   out.push({...i,id,col:c,base:BASE});})));
- if(false)Object.entries(ADDED).forEach(([uid,arr])=>(Array.isArray(arr)?arr:[]).forEach(l=>{
+ ADDED.forEach(l=>{
   if(!l||typeof l.id!=="string"||seen.has(l.id)||!COLS.includes(l.col))return;
   if(!/^https?:\/\//i.test(String(l.u||"")))return;
   seen.add(l.id);
   out.push({id:l.id,col:l.col,t:String(l.t||"").slice(0,160),u:String(l.u),b:String(l.b||"").slice(0,400),
-   f:typeof l.f==="string"?l.f.slice(0,20):"article",base:0,own:uid,at:l.at||0});}));
- LINKS=out.filter(l=>!HIDDEN.has(l.id));
+   f:typeof l.f==="string"?l.f.slice(0,20):"article",base:BASE,own:true});});
+ LINKS=out;
 }
 function score(l){
  return l.base+(TOTALS[l.id]||0)-(SAVED[l.id]||0)+(myVotes[l.id]||0);
@@ -884,34 +891,25 @@ function vote(id,d){
   .catch(e=>{console.warn("Three Doors: vote not saved",e&&e.message);
    if(SAVED[id])myVotes[id]=SAVED[id]; else delete myVotes[id]; render(false);});
 }
+const TYPES=["article","book","community","directory","guide","paper","podcast","practice","site","talk","tool"];
 async function addLink(form){
  const f=new FormData(form);
  const t=String(f.get("t")||"").trim(), u=String(f.get("u")||"").trim(), b=String(f.get("b")||"").trim();
- const ty=String(f.get("f")||"article"), c=String(f.get("c")||col);
- if(!t){addErr="Give the link a title.";render(false);return;}
+ const ty=String(f.get("f")||"article"), c=COLS.includes(col)?col:"head";
+ addOk=""; draft={t,u,b,f:ty};
+ if(!t){addErr="Give the resource a title.";render(false);return;}
  if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)){addErr="Add the full web address, starting with https://";render(false);return;}
- if(LINKS.some(l=>l.u&&l.u.replace(/\/$/,"")===u.replace(/\/$/,""))){addErr="That link is already in the toolkit. Give it a vote instead.";render(false);return;}
- const id="u-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const mine=[...(ADDED[ME]||[]),{id,col:COLS.includes(c)?c:col,t:t.slice(0,160),u,b:b.slice(0,400),f:ty,at:Date.now()}];
+ if(LINKS.some(l=>l.u&&l.u.replace(/\/$/,"")===u.replace(/\/$/,""))){addErr="That one is already in the list. Give it a vote instead.";render(false);return;}
  const btn=form.querySelector("button[type=submit]"); if(btn)btn.disabled=true;
  try{
-  await DB.doc("added/"+ME).set({links:mine});
-  ADDED[ME]=mine; myVotes[id]=1; rebuildLinks();
-  addErr=""; addOpen=false; pend=false;
-  render(false); saveVotes();
- }catch(e){
-  addErr=e&&e.code==="quota_exceeded"?"The toolkit is full right now, so new links can't be added.":
-   e&&e.code==="invalid_argument"?"You don't have permission to add links here.":"That didn't save. Try again in a moment.";
-  if(btn)btn.disabled=false; render(false);
- }
-}
-async function removeLink(id){
- const l=byId(id); if(!l||!IS_OWNER||!DB)return;
- try{
-  if(l.own){const arr=(ADDED[l.own]||[]).filter(x=>x.id!==id);await DB.doc("added/"+l.own).set({links:arr});ADDED[l.own]=arr;}
-  else{HIDDEN.add(id);await DB.doc("mod/hidden").set({ids:[...HIDDEN]});}
-  rebuildLinks(); render(false);
- }catch(e){console.warn("Toolkit: not removed",e);}
+  const r=await fetch(VOTE_API+"/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({voter:ME,col:c,t:t.slice(0,160),u,b:b.slice(0,400),f:TYPES.includes(ty)?ty:"article"})});
+  if(r.status===409){addErr="Someone has already suggested that one. Thanks!";}
+  else if(r.status===429){addErr="There are a lot of suggestions waiting for review right now. Try again in a few days.";}
+  else if(!r.ok){throw new Error("HTTP "+r.status);}
+  else{addErr="";addOk="Thanks! Your suggestion will appear here once it has been reviewed.";pend=false;draft={};}
+ }catch(e){addErr="That didn't send. Try again in a moment.";}
+ render(false);
 }
 /* the add form must not be wiped by live updates while someone is typing */
 function formBusy(){const f=document.getElementById("addform");
@@ -937,7 +935,8 @@ async function connect(){
   if(!res.ok)throw new Error("HTTP "+res.status);
   const j=await res.json();
   TOTALS=j.totals||{}; SAVED=j.mine||{}; myVotes={...SAVED};
-  VOTING=true; CAN_WRITE=true; DB=true;
+  ADDED=Array.isArray(j.added)?j.added:[]; rebuildLinks();
+  VOTING=true; CAN_WRITE=true;
   render(false);
  }catch(e){console.info("Three Doors: votes unavailable, showing the list without them.",e&&e.message);}
 }
@@ -1024,7 +1023,8 @@ function render(scroll=true){
   }
   const picks=choice.picks.map(byId).filter(Boolean);
   const cPick=choice.comp?byId(choice.comp):null;
-  const nAll=LINKS.filter(l=>l.col===d).length;
+  const seeAll=c=>{const n=LINKS.filter(l=>l.col===c).length;
+   return `<button class="more" data-c="${c}">See all ${n} resources from ${DIM[c].name}${VOTING?", vote on them or suggest one":""} &#8594;</button>`;};
   mast.className="masthead contextual";
   mast.innerHTML=`<div class="restop">
     <div>
@@ -1036,37 +1036,50 @@ function render(scroll=true){
      <h2 class="display">Start with these, from ${DIM[d].name}</h2>
      <p class="fd">${DATA[d].def}</p>
      <div class="picks">${picks.map(it=>entryHTML(it,false,ROLE[it.f]||"Read")).join("")}</div>
-
+     ${seeAll(d)}
     </section>
     ${cPick?`<section class="focus alongside">
      <h2 class="display">${compHead}</h2>
      <p class="fd">${compWhy}</p>
      <div class="picks">${entryHTML(cPick,false,ROLE[cPick.f]||"Read")}</div>
-
+     ${seeAll(cd)}
     </section>`:""}
     <div class="again"><button class="btn ghost" id="redo">Start the questions again</button>
 </div>`;
-  stage.querySelectorAll(".more").forEach(b=>b.onclick=()=>{mode="browse";col=b.dataset.c;fmts=new Set();addErr="";render();});
+  stage.querySelectorAll(".more").forEach(b=>b.onclick=()=>{mode="browse";col=b.dataset.c;fmts=new Set();addErr="";addOk="";addOpen=false;draft={};render();});
   document.getElementById("redo").onclick=()=>{mode="quiz";step=0;sit=null;opt=null;choice=null;render();};
   if(false)document.getElementById("lib").onclick=()=>{mode="home";render();setTimeout(()=>{const o=document.querySelector(".or");if(o)o.scrollIntoView({behavior:"smooth"});},30);};
   top();return;
  }
+
+ // ---- review suggestions (three_doors/#review) ----
+ if(mode==="review"){renderReview();top();return;}
 
  // ---- browse: a column ----
  if(!col){mode="home";render(scroll);return;}
  const cc=DATA[col];
  mast.className="masthead contextual";
  mast.innerHTML=`<h1 class="display">${cc.title}</h1>
-   <span class="banner"><img src="${IMG[col]}" alt=""></span>
+   ${IMG[col]?`<span class="banner"><img src="${IMG[col]}" alt=""></span>`:""}
    <p class="deck">${cc.def}</p>`;
  setBack(opt?"Back to my result":"Home",()=>{col=null;fmts=new Set();mode=opt?"result":"home";render();});
  const all=LINKS.filter(l=>l.col===col).sort((a,b)=>score(b)-score(a)||(b.at||0)-(a.at||0)||a.t.localeCompare(b.t));
  const items=all.filter(l=>pass({...l,grp:""}));
- const types=[...new Set([...FORMATS,"article","guide","book","practice","community","talk","podcast","site","tool"])].sort();
- const note=!DB?`<p class="note">Voting works in the shared version of the toolkit. Here you can browse the list.</p>`:
-  LIVE==="slow"?`<p class="note">The shared votes can't be reached right now, so the numbers may be out of date.</p>`:
-  !CAN_WRITE?`<p class="note">You can browse and see the votes. To vote you need contributor access to the toolkit.</p>`:"";
- const form="";
+ const note=VOTING?`<p class="note">Vote up the resources that helped you and down the ones that didn't. The best-liked come up more often in people's results.</p>`:
+  `<p class="note">Voting and suggestions can't be reached right now, but you can still browse the list.</p>`;
+ const form=!VOTING?"":`<details class="add"${addOpen||addErr||addOk?" open":""}>
+  <summary>Suggest a resource for ${DIM[col].name}</summary>
+  <form id="addform" novalidate>
+   <label>Title<input name="t" maxlength="160" required value="${esc(draft.t||"")}"></label>
+   <label>Web address<input name="u" type="url" maxlength="500" placeholder="https://" required value="${esc(draft.u||"")}"></label>
+   <div class="row">
+    <label>Type<select name="f">${TYPES.map(t=>`<option${t===(draft.f||"article")?" selected":""}>${t}</option>`).join("")}</select></label>
+   </div>
+   <label>Why it helps (optional)<textarea name="b" maxlength="400">${esc(draft.b||"")}</textarea></label>
+   ${addErr?`<p class="err">${esc(addErr)}</p>`:""}${addOk?`<p class="ok">${esc(addOk)}</p>`:""}
+   <div class="row"><button class="btn" type="submit" style="margin-top:0">Send suggestion</button>
+    <span class="mins">We check each one before it appears.</span></div>
+  </form></details>`;
  stage.innerHTML=note+form+`<div class="listhead">${controls()}<span class="mins">Most votes first</span></div>`+
   (items.length?items.map(i=>entryHTML(i,false)).join(""):`<p class="empty">Nothing here with that filter applied.</p>`);
  wireControls();
@@ -1082,11 +1095,59 @@ function render(scroll=true){
 stage.addEventListener("click",e=>{
  const v=e.target.closest(".vote button");
  if(v){vote(v.closest(".vote").dataset.id,+v.dataset.d);return;}
- const r=e.target.closest(".rm");
- if(r){const id=r.dataset.id;
-  if(armed===id){armed=null;removeLink(id);}
-  else{armed=id;r.textContent="Click again to remove";r.classList.add("arm");}}
 });
+/* ================= review screen =================
+   Open integralaltruism.com/three_doors/#review and enter the
+   WEBSITE_PASSWORD (the one set on Railway) to approve or reject suggestions. */
+let RV={pw:null,list:null,err:"",busy:false};
+try{RV.pw=sessionStorage.getItem("threeDoorsReview");}catch(e){}
+async function rvCall(path,extra){
+ const r=await fetch(VOTE_API+path,{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({password:RV.pw,...extra})});
+ if(r.status===401){RV.pw=null;RV.list=null;try{sessionStorage.removeItem("threeDoorsReview");}catch(e){}throw new Error("That password isn't right.");}
+ if(!r.ok)throw new Error("The server said no (HTTP "+r.status+").");
+ return r.json();
+}
+async function rvLoad(){
+ if(RV.busy)return; RV.busy=true;
+ try{RV.list=(await rvCall("/api/suggestions")).suggestions;RV.err="";
+  try{sessionStorage.setItem("threeDoorsReview",RV.pw);}catch(e){}}
+ catch(e){RV.err=e.message||"Couldn't reach the server.";}
+ RV.busy=false; render(false);
+}
+async function rvAct(id,action){
+ try{await rvCall("/api/suggestions/review",{id,action});await rvLoad();connect();}
+ catch(e){RV.err=e.message||"Couldn't reach the server.";render(false);}
+}
+function renderReview(){
+ const mast=document.getElementById("mast");
+ mast.className="masthead contextual";
+ mast.innerHTML=`<h1 class="display">Review suggestions</h1><p class="deck">Approve suggested resources to add them to Three Doors, or reject them.</p>`;
+ setBack("Three Doors",()=>{history.replaceState(null,"",location.pathname);mode="quiz";step=0;render();});
+ const err=RV.err?`<p class="note" style="color:var(--ink)">${esc(RV.err)}</p>`:"";
+ if(!RV.pw||!RV.list){
+  stage.innerHTML=err+`<form class="add" id="rvform" style="max-width:26rem"><label>Password<input type="password" name="pw" autocomplete="current-password"></label>
+   <button class="btn" type="submit">Open</button></form>`;
+  const fm=document.getElementById("rvform");
+  fm.onsubmit=e=>{e.preventDefault();RV.pw=new FormData(fm).get("pw");RV.list=null;RV.err="";rvLoad();};
+  if(RV.pw&&!RV.list&&!RV.err)rvLoad();
+  return;
+ }
+ const row=(x,btns)=>`<div class="entry"><div class="body">
+   <div class="status">${DIM[x.col]?DIM[x.col].name:esc(x.col)} &middot; ${esc(x.f)} &middot; ${esc((x.created||"").slice(0,10))}</div>
+   <div class="t"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></div>
+   <div class="where">${esc(x.u)}</div>
+   ${x.b?`<div class="b">${esc(x.b)}</div>`:""}
+   <div class="rv">${btns}</div></div></div>`;
+ const pending=RV.list.filter(x=>x.status==="pending"), approved=RV.list.filter(x=>x.status==="approved");
+ stage.innerHTML=err+`<h3 class="typehead">Waiting for review (${pending.length})</h3>`+
+  (pending.length?pending.map(x=>row(x,`<button class="yes" data-id="${x.id}" data-a="approve">Approve</button><button data-id="${x.id}" data-a="reject">Reject</button>`)).join(""):`<p class="empty">Nothing waiting.</p>`)+
+  `<h3 class="typehead">Approved (${approved.length})</h3>`+
+  (approved.length?approved.map(x=>row(x,`<button data-id="${x.id}" data-a="reject">Remove from the site</button>`)).join(""):`<p class="empty">None yet.</p>`);
+ stage.querySelectorAll(".rv button").forEach(b=>b.onclick=()=>{b.disabled=true;rvAct(b.dataset.id,b.dataset.a);});
+}
+if(location.hash==="#review")mode="review";
+
 rebuildLinks();
 render();
 loadSheet();
